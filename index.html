@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mylar Monkey — Premade Design Vault</title>
+<meta name="description" content="Search 100+ premade custom-print mylar bag collections. Pick a flavor, upload your logo + QR. 128 bags, $199 shipped, delivered in 3-5 business days.">
+<meta name="theme-color" content="#0b0b0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0a; --bg2:#141412; --card:#1b1b18; --line:#2c2c27;
+  --lime:#d7ff1a; --orange:#ff4a12; --white:#f4f2ea; --mute:#9a978c;
+  --xred:#e6283c; --xgreen:#1fb26b;
+  --display:'Anton', Impact, 'Arial Narrow', sans-serif;
+  --mono:'Space Mono', ui-monospace, monospace;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--white);font-family:var(--mono);line-height:1.5;overflow-x:hidden;
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 7px)}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit}
+a{color:inherit}
+
+.hazard{height:14px;background:repeating-linear-gradient(-45deg,var(--lime) 0 16px,#000 16px 32px)}
+.ticker{background:var(--lime);color:#000;overflow:hidden;white-space:nowrap;font-family:var(--display);
+  font-size:14px;letter-spacing:.06em;padding:6px 0;border-block:2px solid #000}
+.ticker span{display:inline-block;animation:tick 30s linear infinite;padding-left:100%}
+.ticker b{color:var(--orange);margin:0 14px}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+/* hero: compact so search is reachable fast */
+.hero{position:relative;padding:26px 16px 20px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-50% -20% auto;height:380px;
+  background:radial-gradient(closest-side,rgba(215,255,26,.16),transparent);pointer-events:none}
+.logo{font-family:var(--display);font-weight:400;font-size:clamp(44px,13vw,104px);line-height:.9;position:relative}
+.logo .m1{background:linear-gradient(180deg,#fff 0%,#bdbdb6 55%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .m2{color:transparent;-webkit-text-stroke:2px var(--lime);text-shadow:0 0 28px rgba(215,255,26,.25)}
+.sub{color:var(--orange);font-weight:700;letter-spacing:.36em;font-size:clamp(10px,3vw,14px);margin-top:10px;text-transform:uppercase}
+.deal{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--lime);color:#000;padding:8px 14px 7px;
+  transform:rotate(-1.4deg);box-shadow:5px 5px 0 var(--orange);font-family:var(--display);font-size:clamp(22px,7vw,34px);line-height:1}
+.deal small{font-family:var(--mono);font-size:10.5px;font-weight:700;line-height:1.2;text-align:left}
+.vault{margin-top:16px;font-size:11.5px;color:var(--mute)}
+.vault b{color:var(--lime)}
+
+/* sticky finder */
+.finder{position:sticky;top:0;z-index:40;background:rgba(11,11,10,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);padding-top:10px}
+.srow{display:flex;gap:8px;padding:0 14px}
+.sbox{position:relative;flex:1}
+.sbox input{width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;color:var(--white);font-size:16px;
+  padding:11px 38px 11px 40px;outline:none;-webkit-appearance:none}
+.sbox input:focus{border-color:var(--lime)}
+.sbox svg{position:absolute;left:13px;top:50%;transform:translateY(-50%)}
+.sbox .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;
+  background:var(--card);font-size:16px;display:none}
+.sbox.has .clr{display:block}
+.sort{flex:none;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:0 10px;font-size:12px;font-weight:700;
+  -webkit-appearance:none;appearance:none;color:var(--white)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:99px;border:1.5px solid var(--line);
+  background:var(--bg2);font-size:12.5px;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s}
+.chip em{font-style:normal;background:#000;color:var(--mute);border-radius:99px;padding:0 7px;font-size:10.5px}
+.chip.on{background:var(--lime);border-color:var(--lime);color:#000}
+.chip.on em{color:var(--lime)}
+.chip.xmas{border-color:var(--xred)}
+.chip.xmas.on{background:var(--xred);color:#fff}
+.chip[disabled]{opacity:.35}
+
+main{max-width:1240px;margin:0 auto;padding:0 14px 60px;min-height:60vh}
+.status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 2px 4px;font-size:11.5px;color:var(--mute)}
+.status b{color:var(--white)}
+.status button{color:var(--lime);font-weight:700;font-size:11.5px;text-decoration:underline}
+h2.sec{font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:.02em;margin:22px 2px 10px;display:flex;align-items:center;gap:10px}
+h2.sec span{font-family:var(--mono);font-size:11px;color:var(--mute)}
+
+/* Christmas feature */
+.xfeat{position:relative;margin:16px -14px 0;padding:20px 0 16px;background:linear-gradient(180deg,#1d080b 0%,#0c1710 100%);
+  border-block:3px solid transparent;border-image:repeating-linear-gradient(-45deg,var(--xred) 0 14px,#fff 14px 28px,var(--xgreen) 28px 42px,#fff 42px 56px) 3;overflow:hidden}
+.xfeat .hd{position:relative;z-index:1;padding:0 18px;display:flex;align-items:flex-end;gap:10px}
+.xfeat h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,8vw,42px);line-height:.95}
+.xfeat h2 span{color:var(--xgreen)}
+.xfeat p{font-size:11.5px;color:#cfc9c0;margin-top:4px}
+.xfeat .all{margin-left:auto;font-size:11.5px;font-weight:700;color:#fff;background:var(--xred);padding:7px 11px;border-radius:9px;white-space:nowrap}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-12px;color:#fff;opacity:.7;animation:fall linear infinite;font-style:normal}
+@keyframes fall{to{transform:translateY(520px) rotate(360deg)}}
+.rail{display:flex;gap:11px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 18px 4px;scrollbar-width:none;position:relative;z-index:1}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 40%;max-width:190px;scroll-snap-align:start}
+@media(min-width:620px){.rail>*{flex-basis:24%}}
+.soon{aspect-ratio:3/4;border:2px dashed rgba(255,255,255,.25);border-radius:var(--r);display:grid;place-items:center;text-align:center;
+  padding:10px;background:rgba(255,255,255,.03)}
+.soon b{font-family:var(--display);font-weight:400;font-size:19px;display:block;line-height:1}
+.soon span{font-size:10.5px;color:var(--mute)}
+.soon .gift{font-size:30px;margin-bottom:6px;animation:wob 2.2s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-10deg) scale(1.08)}}
+
+/* collection cards */
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:620px){.cgrid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:960px){.cgrid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1180px){.cgrid{grid-template-columns:repeat(5,1fr)}}
+.cc{--accent:var(--lime);position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;
+  transition:transform .2s,border-color .2s,box-shadow .2s;content-visibility:auto;contain-intrinsic-size:300px}
+.cc.xmas{--accent:var(--xred);background:linear-gradient(180deg,#22090d,#101a12)}
+.cc:active{transform:scale(.97)}
+@media(hover:hover){.cc:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:4px 4px 0 var(--accent)}}
+.fan{position:relative;aspect-ratio:1/1;background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.06),transparent 70%)}
+.fan img{position:absolute;width:52%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:2.5px solid #fff;
+  left:50%;top:50%;box-shadow:0 8px 18px rgba(0,0,0,.55);background:#222;transition:transform .3s}
+.fan img:nth-child(1){transform:translate(-92%,-46%) rotate(-11deg)}
+.fan img:nth-child(2){transform:translate(-8%,-46%) rotate(11deg)}
+.fan img:nth-child(3){transform:translate(-50%,-52%) rotate(0);z-index:2}
+@media(hover:hover){.cc:hover .fan img:nth-child(1){transform:translate(-104%,-46%) rotate(-16deg)}
+  .cc:hover .fan img:nth-child(2){transform:translate(4%,-46%) rotate(16deg)}}
+.fan .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:44px}
+.cc .ct{padding:9px 11px 12px}
+.cc .cat{font-size:9.5px;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.cc h3{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.05;text-transform:uppercase;margin-top:1px}
+.cc .n{font-size:10.5px;color:var(--mute);margin-top:3px}
+.cc .new{position:absolute;top:8px;left:8px;z-index:3;background:var(--orange);color:#fff;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:5px}
+.cc mark,.fl mark{background:var(--lime);color:#000;border-radius:2px;padding:0 1px}
+
+/* flavor results */
+.fgrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(min-width:620px){.fgrid2{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:960px){.fgrid2{grid-template-columns:repeat(7,1fr)}}
+.fl{text-align:left;border-radius:11px;overflow:hidden;background:var(--card);border:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:200px}
+.fl img{aspect-ratio:3/4;width:100%;object-fit:cover;background:#222}
+.fl div{padding:6px 7px 8px;font-size:10.5px;font-weight:700;line-height:1.2}
+.fl small{display:block;color:var(--mute);font-weight:400;font-size:9px;margin-top:2px}
+.more{display:block;margin:14px auto 0;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 18px;font-size:12px;font-weight:700}
+
+.empty{text-align:center;padding:50px 10px;color:var(--mute);display:none}
+.empty b{display:block;font-family:var(--display);font-weight:400;font-size:30px;color:var(--white);margin-bottom:6px}
+.sentinel{height:1px}
+.loading{text-align:center;font-size:11px;color:var(--mute);padding:16px}
+
+.how{margin-top:46px;display:grid;gap:12px}
+@media(min-width:760px){.how{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative}
+.step b{font-family:var(--display);font-weight:400;font-size:44px;color:var(--lime);line-height:1;position:absolute;right:14px;top:8px}
+.step h3{font-family:var(--display);font-weight:400;font-size:22px}
+.step p{font-size:12.5px;color:var(--mute);margin-top:6px;max-width:80%}
+footer{text-align:center;padding:30px 14px 40px;color:var(--mute);font-size:12px}
+footer a{color:var(--lime);text-decoration:none;font-weight:700;font-size:15px}
+.top{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;width:46px;height:46px;border-radius:50%;
+  background:var(--lime);color:#000;font-size:20px;font-weight:700;box-shadow:3px 3px 0 var(--orange);opacity:0;pointer-events:none;transition:.2s}
+.top.show{opacity:1;pointer-events:auto}
+.ph .share{width:40px;height:40px;border-radius:50%;background:var(--card);flex:none;display:grid;place-items:center}
+.ph .x{margin-left:0!important}
+.ph .ttl{flex:1;min-width:0}
+.ph .ttl p b{color:var(--accent)}
+
+/* ---------- ORDER SHEET ---------- */
+.sheet{position:fixed;inset:0;z-index:100;display:none}
+.sheet.open{display:block}
+.sheet .dim{position:absolute;inset:0;background:rgba(0,0,0,.72);animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.panel{--accent:var(--lime);position:absolute;left:0;right:0;bottom:0;height:94vh;height:94dvh;background:var(--bg);
+  border-radius:22px 22px 0 0;border-top:3px solid var(--accent);display:flex;flex-direction:column;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}
+@media(min-width:760px){.panel{left:50%;right:auto;width:620px;bottom:3vh;transform:translateX(-50%);border-radius:22px;
+  border:1px solid var(--line);border-top:3px solid var(--accent);animation:pop .25s}
+  @keyframes pop{from{opacity:0;transform:translate(-50%,20px)}}}
+.panel.xmas{--accent:var(--xred)}
+.ph{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;border-bottom:1px solid var(--line);position:relative}
+.ph .grab{position:absolute;left:50%;top:6px;width:40px;height:4px;border-radius:9px;background:var(--line);transform:translateX(-50%)}
+.ph h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1;text-transform:uppercase}
+.ph p{font-size:11px;color:var(--mute)}
+.ph .x{margin-left:auto;width:40px;height:40px;border-radius:50%;background:var(--card);font-size:22px;flex:none}
+.pb{flex:1;overflow-y:auto;padding:4px 16px 24px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.blk{padding:18px 0;border-bottom:1px dashed var(--line);scroll-margin-top:10px}
+.blk:last-child{border:0}
+.blk h4{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.blk h4 i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:700;background:var(--accent);color:#000;border-radius:6px;padding:2px 7px}
+.panel.xmas .blk h4 i{color:#fff}
+.blk .hint{font-size:11.5px;color:var(--mute);margin:4px 0 12px}
+.blk h4 .ok{margin-left:auto;font-size:12px;font-family:var(--mono);color:var(--lime);display:none}
+.blk.done h4 .ok{display:inline}
+
+.preview{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;margin-bottom:12px}
+.preview[hidden]{display:none}
+.preview img{width:74px;aspect-ratio:3/4;object-fit:cover;border-radius:9px}
+.preview b{display:block;font-size:14px;line-height:1.25}
+.preview span{font-size:11px;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(min-width:520px){.fgrid{grid-template-columns:repeat(4,1fr)}}
+.fopt{position:relative;border-radius:11px;overflow:hidden;border:2px solid transparent;background:#000;text-align:left}
+.fopt img{aspect-ratio:3/4;width:100%;object-fit:cover;transition:.2s}
+.fopt span{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 5px;font-size:9.5px;font-weight:700;line-height:1.2;
+  background:linear-gradient(transparent,rgba(0,0,0,.92))}
+.fopt.sel{border-color:var(--accent);box-shadow:0 0 0 2px #000 inset}
+.fopt.sel::after{content:"✓";position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;background:var(--accent);
+  color:#000;font-weight:700;font-size:13px;display:grid;place-items:center}
+.fgrid.full .fopt:not(.sel) img{opacity:.4}
+
+.drop{position:relative;display:flex;align-items:center;gap:12px;border:2px dashed var(--lime);border-radius:var(--r);padding:14px;
+  background:rgba(215,255,26,.04);cursor:pointer}
+.drop.qr{border-color:var(--orange);background:rgba(255,74,18,.05)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop .thumb{width:62px;height:62px;border-radius:10px;background:#000 center/contain no-repeat;flex:none;display:grid;place-items:center;
+  font-family:var(--display);font-size:13px;color:var(--lime);text-align:center;line-height:1}
+.drop.qr .thumb{color:var(--orange)}
+.drop b{display:block;font-size:13px}
+.drop small{font-size:11px;color:var(--mute)}
+.drop.has{border-style:solid}
+.or{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--mute);margin:12px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.field{width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:11px;color:var(--white);font-size:16px;padding:12px 13px;outline:none}
+.field:focus{border-color:var(--accent)}
+.field.bad{border-color:var(--orange)}
+.fields{display:grid;gap:10px}
+label.l{font-size:11px;color:var(--mute);display:block;margin-bottom:4px}
+
+.qty{display:flex;align-items:center;gap:14px}
+.qty button{width:46px;height:46px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:24px;font-weight:700}
+.qty output{font-family:var(--display);font-size:34px;min-width:34px;text-align:center}
+.qty .t{font-size:12px;color:var(--mute);line-height:1.35}
+
+.pf{border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:var(--bg2)}
+.pf .tot{font-family:var(--display);font-size:30px;line-height:1}
+.pf .tot small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--mute)}
+.pf .go{margin-left:auto;background:var(--accent);color:#000;font-family:var(--display);font-size:20px;padding:14px 22px;border-radius:12px;box-shadow:4px 4px 0 var(--orange)}
+.panel.xmas .pf .go{color:#fff}
+.pf .go[disabled]{opacity:.5}
+.err{color:var(--orange);font-size:12px;padding:8px 16px 0;display:none;background:var(--bg2)}
+
+/* success */
+.done-view{display:none;text-align:center;padding:22px 4px}
+.done-view h3{font-family:var(--display);font-weight:400;font-size:40px;line-height:1}
+.done-view h3 span{color:var(--accent)}
+.done-view p{font-size:12.5px;color:var(--mute);margin:8px auto 14px;max-width:420px}
+.done-view img.ticket{width:100%;max-width:380px;border-radius:14px;margin:0 auto;display:block;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.btns{display:grid;gap:10px;margin:16px auto 0;max-width:380px}
+.btn{background:var(--lime);color:#000;font-family:var(--display);font-size:19px;padding:13px;border-radius:12px;text-decoration:none;display:block}
+.btn.ghost{background:var(--card);color:var(--white);border:1px solid var(--line)}
+
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,30px);opacity:0;background:#fff;color:#000;font-size:12.5px;font-weight:700;
+  padding:10px 16px;border-radius:99px;z-index:300;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+
+<div class="hazard"></div>
+<div class="ticker"><span>128 BAGS <b>✦</b> $199 SHIPPED <b>✦</b> UPLOAD YOUR LOGO + QR <b>✦</b> DELIVERED IN 3-5 BUSINESS DAYS <b>✦</b> CHRISTMAS PREMADES PINNED AT THE TOP <b>✦</b> NEW SETS EVERY WEEK <b>✦</b></span></div>
+
+<header class="hero">
+  <h1 class="logo"><span class="m1">MYLAR </span><span class="m2">MONKEY</span></h1>
+  <div class="sub">Premade Design Vault</div>
+  <div class="deal">$199 SHIPPED <small>128 BAGS<br>+ LOGO & QR</small></div>
+  <div class="vault"><b id="nSets">0</b> collections · <b id="nDesigns">0</b> designs · delivered in 3–5 days</div>
+</header>
+
+<div class="finder" id="finder">
+  <div class="srow">
+    <label class="sbox" id="sbox">
+      <svg width="18" height="18" fill="none" stroke="#9a978c" stroke-width="2.2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 4 4"/></svg>
+      <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search flavors & sets" aria-label="Search designs">
+      <button class="clr" id="clr" type="button" aria-label="Clear search">×</button>
+    </label>
+    <select class="sort" id="sort" aria-label="Sort">
+      <option value="featured">Featured</option>
+      <option value="new">Newest</option>
+      <option value="az">A–Z</option>
+      <option value="most">Most flavors</option>
+    </select>
+  </div>
+  <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
+</div>
+
+<main>
+  <div id="xfeat"></div>
+  <div class="status" id="status"></div>
+  <div id="flavorHits"></div>
+  <div id="setHead"></div>
+  <div class="cgrid" id="cgrid"></div>
+  <div class="sentinel" id="sentinel"></div>
+  <div class="empty" id="empty"><b>NO MATCHES</b>Try another flavor, or <button id="emptyReset" style="color:var(--lime);text-decoration:underline;font-weight:700">see everything</button></div>
+
+  <section class="how" aria-label="How it works">
+    <div class="step"><b>01</b><h3>FIND YOUR SET</h3><p>Search a flavor or tap a category, then open any collection.</p></div>
+    <div class="step"><b>02</b><h3>UPLOAD LOGO + QR</h3><p>Pick your flavor, drop your logo and QR (or paste a link).</p></div>
+    <div class="step"><b>03</b><h3>WE PRINT & SHIP</h3><p>128 printed bags, $199 shipped, at your door in 3–5 business days.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="hazard" style="margin:0 -14px 22px"></div>
+  <a href="https://mylarmonkey.com">mylarmonkey.com</a>
+  <p style="margin-top:8px">© <span id="yr"></span> Mylar Monkey · Custom print mylar packaging</p>
+</footer>
+<button class="top" id="toTop" aria-label="Back to top">↑</button>
+
+<!-- ORDER SHEET -->
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="dim" data-close></div>
+  <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="oTitle">
+    <div class="ph"><span class="grab"></span>
+      <div class="ttl"><h3 id="oTitle">Collection</h3><p id="oSub"></p></div>
+      <button class="share" id="shareSet" type="button" aria-label="Share this collection"><svg width="17" height="17" fill="none" stroke="#f4f2ea" stroke-width="2.2" stroke-linecap="round"><path d="M8.5 11V2M5 5.5 8.5 2 12 5.5M3 10v4.5h11V10"/></svg></button>
+      <button class="x" data-close aria-label="Close">×</button>
+    </div>
+
+    <div class="pb" id="pb">
+      <div id="form">
+        <div class="blk" id="bFlavor">
+          <h4><i>1</i> PICK YOUR FLAVOR <span class="ok">✓</span></h4>
+          <p class="hint" id="flvHint">Tap a design.</p>
+          <div class="preview" id="flvPreview" hidden><img alt=""><div><b></b><span></span></div></div>
+          <div class="fgrid" id="fgrid"></div>
+        </div>
+
+        <div class="blk" id="bLogo">
+          <h4><i>2</i> UPLOAD YOUR LOGO <span class="ok">✓</span></h4>
+          <p class="hint">PNG with a transparent background works best.</p>
+          <label class="drop" id="logoDrop">
+            <input type="file" id="logoFile" accept="image/*">
+            <div class="thumb">YOUR<br>LOGO</div>
+            <div><b>Tap to upload logo</b><small>PNG · JPG · SVG · max 15MB</small></div>
+          </label>
+        </div>
+
+        <div class="blk" id="bQR">
+          <h4><i>3</i> ADD YOUR QR <span class="ok">✓</span></h4>
+          <p class="hint">Upload your QR image, or paste the link and we'll make the QR for you.</p>
+          <label class="drop qr" id="qrDrop">
+            <input type="file" id="qrFile" accept="image/*">
+            <div class="thumb">YOUR<br>QR</div>
+            <div><b>Tap to upload QR</b><small>PNG · JPG · max 15MB</small></div>
+          </label>
+          <div class="or">or</div>
+          <input class="field" id="qrLink" type="url" inputmode="url" placeholder="https://your-link.com">
+        </div>
+
+        <div class="blk" id="bQty">
+          <h4><i>4</i> HOW MANY? <span class="ok" style="display:inline">✓</span></h4>
+          <div class="qty" style="margin-top:12px">
+            <button type="button" id="qMinus" aria-label="Fewer">−</button>
+            <output id="qOut">1</output>
+            <button type="button" id="qPlus" aria-label="More">+</button>
+            <div class="t"><span id="qBags">128</span> bags<br>$199 per 128 bags</div>
+          </div>
+        </div>
+
+        <div class="blk" id="bInfo">
+          <h4><i>5</i> YOUR DETAILS <span class="ok">✓</span></h4>
+          <p class="hint">So we can confirm your order and send a proof.</p>
+          <div class="fields">
+            <div><label class="l" for="cName">Name / brand *</label><input class="field" id="cName" autocomplete="name"></div>
+            <div><label class="l" for="cContact">Instagram @ or phone *</label><input class="field" id="cContact" placeholder="@yourbrand"></div>
+            <div><label class="l" for="cEmail">Email</label><input class="field" id="cEmail" type="email" inputmode="email" autocomplete="email"></div>
+            <div><label class="l" for="cNotes">Notes</label><textarea class="field" id="cNotes" rows="2" placeholder="Anything we should know?"></textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="done-view" id="doneView">
+        <h3>ORDER <span>LOCKED IN</span></h3>
+        <p id="doneMsg"></p>
+        <img class="ticket" id="ticketImg" alt="Your order ticket">
+        <div class="btns" id="doneBtns"></div>
+      </div>
+    </div>
+
+    <div class="err" id="err"></div>
+    <div class="pf" id="pf">
+      <div class="tot"><span id="tot">$199</span><small id="totSub">128 bags · shipped</small></div>
+      <button class="go" id="go">PLACE ORDER →</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+
+
+<script src="collections.js"></script>
+<script>
+/* =================================================================
+   SETTINGS: edit these. Designs live in collections.js
+   ================================================================= */
+const SETTINGS = {
+  PRICE: 199,               // $ per pack
+  BAGS_PER_PACK: 128,
+  MAX_PACKS: 20,
+  MAX_FLAVORS: 1,           // 2, 4… lets people mix flavors in one order
+  DM_URL: "https://mylarmonkey.com",   // your DM link, e.g. https://ig.me/m/YOURHANDLE
+  // Leave "" = customers send their order ticket in your DM.
+  // Paste a Formspree / Getform / Basin URL (file uploads on) to get orders + files by email.
+  ORDER_ENDPOINT: "",
+  PAGE_SIZE: 24,            // collection cards loaded per scroll
+};
+
+/* ================= HELPERS ================= */
+const $ = s => document.querySelector(s);
+const money = n => "$" + n.toLocaleString("en-US");
+const code = (c, i) => `MM-${c.prefix}-${String(i + 1).padStart(2, "0")}`;
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const CAT = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+const catLabel = id => CAT[id] ? `${CAT[id].emoji} ${CAT[id].name}` : id;
+function hl(text, terms) {
+  let out = esc(text);
+  if (!terms.length) return out;
+  terms.forEach(t => { if (t.length < 2) return;
+    out = out.replace(new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>"); });
+  return out;
+}
+
+/* ================= INDEX (built once) ================= */
+let totalDesigns = 0;
+const FLAVORS = [];
+COLLECTIONS.forEach((c, i) => {
+  c._i = i;
+  c.xmas = c.cat === "christmas";
+  c.items = c.items || [];
+  totalDesigns += c.items.length;
+  c._s = norm([c.name, c.prefix, CAT[c.cat]?.name || c.cat].join(" "));
+  c._sAll = c._s + " " + norm(c.items.map((it, k) => it.name + " " + code(c, k)).join(" "));
+  c.items.forEach((it, k) => FLAVORS.push({c, k, it, code: code(c, k), s: norm(it.name + " " + code(c, k) + " " + c.name)}));
+});
+$("#nSets").textContent = COLLECTIONS.length;
+$("#nDesigns").textContent = totalDesigns;
+$("#yr").textContent = new Date().getFullYear();
+
+/* ================= STATE ================= */
+const ui = {q: "", terms: [], cat: "all", sort: "featured", limit: SETTINGS.PAGE_SIZE, flavorLimit: 21};
+let list = [];
+
+/* chips */
+function buildChips() {
+  const counts = {};
+  COLLECTIONS.forEach(c => { if (!ui.terms.length || matches(c)) counts[c.cat] = (counts[c.cat] || 0) + 1; });
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  const html = [`<button class="chip ${ui.cat === "all" ? "on" : ""}" data-cat="all" role="tab">🐒 All <em>${total}</em></button>`];
+  CATEGORIES.forEach(k => {
+    const n = counts[k.id] || 0;
+    const soon = k.id === "christmas" && !COLLECTIONS.some(c => c.xmas);
+    html.push(`<button class="chip ${k.id === "christmas" ? "xmas" : ""} ${ui.cat === k.id ? "on" : ""}" data-cat="${k.id}" role="tab" ${!n && !soon ? "disabled" : ""}>${k.emoji} ${esc(k.name)} <em>${soon ? "soon" : n}</em></button>`);
+  });
+  $("#chips").innerHTML = html.join("");
+  const on = $("#chips .on"); if (on) on.scrollIntoView({inline: "center", block: "nearest"});
+}
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b || b.disabled) return;
+  ui.cat = b.dataset.cat; ui.limit = SETTINGS.PAGE_SIZE; render(true); syncHash();
+});
+
+/* matching: every word must appear somewhere (collection or its flavors) */
+function matches(c) { return ui.terms.every(t => c._sAll.includes(t)); }
+
+function sortList(arr) {
+  const by = {
+    featured: (a, b) => (b.xmas - a.xmas) || ((!!b.isNew) - (!!a.isNew)) || a._i - b._i,
+    new: (a, b) => (b.xmas - a.xmas) || ((!!b.isNew) - (!!a.isNew)) || b._i - a._i,
+    az: (a, b) => (b.xmas - a.xmas) || a.name.localeCompare(b.name),
+    most: (a, b) => (b.xmas - a.xmas) || b.items.length - a.items.length,
+  }[ui.sort];
+  return arr.sort(by);
+}
+
+/* ================= RENDER ================= */
+function render(scrollUp) {
+  buildChips();
+  const q = ui.terms.length;
+  list = sortList(COLLECTIONS.filter(c => (ui.cat === "all" || c.cat === ui.cat) && (!q || matches(c))));
+
+  // Christmas feature, only on the default view
+  const xf = $("#xfeat");
+  xf.innerHTML = (!q && (ui.cat === "all" || ui.cat === "christmas")) ? xmasFeature() : "";
+  if (xf.firstChild) addSnow(xf.querySelector(".snow"));
+
+  // flavor hits when searching
+  let hits = [];
+  if (q) {
+    hits = FLAVORS.filter(f => (ui.cat === "all" || f.c.cat === ui.cat) && ui.terms.every(t => f.s.includes(t)));
+    const shown = hits.slice(0, ui.flavorLimit);
+    $("#flavorHits").innerHTML = hits.length ? `
+      <h2 class="sec">FLAVORS <span>${hits.length} match${hits.length > 1 ? "es" : ""}</span></h2>
+      <div class="fgrid2">${shown.map((f, n) => `
+        <button class="fl" data-c="${f.c._i}" data-k="${f.k}">
+          <img src="${f.it.img}" alt="" loading="lazy" decoding="async">
+          <div>${hl(f.it.name, ui.terms)}<small>${esc(f.c.name)} · ${f.code}</small></div></button>`).join("")}</div>
+      ${hits.length > shown.length ? `<button class="more" id="moreFl">Show ${Math.min(21, hits.length - shown.length)} more flavors</button>` : ""}` : "";
+  } else $("#flavorHits").innerHTML = "";
+
+  const catName = ui.cat === "all" ? "All collections" : catLabel(ui.cat);
+  $("#status").innerHTML = (q || ui.cat !== "all")
+    ? `<span><b>${list.length}</b> collection${list.length !== 1 ? "s" : ""}${q ? ` for “<b>${esc(ui.q)}</b>”` : ""} · ${esc(catName)}</span><button id="reset">Clear</button>`
+    : `<span><b>${list.length}</b> collections · ${totalDesigns} designs</span>`;
+  $("#setHead").innerHTML = (q && list.length) ? `<h2 class="sec">COLLECTIONS <span>${list.length}</span></h2>` : "";
+
+  $("#cgrid").innerHTML = "";
+  drawn = 0; drawMore();
+  $("#empty").style.display = (!list.length && !hits.length && !(ui.cat === "christmas" && !q)) ? "block" : "none";
+  if (scrollUp) {
+    const y = $("#xfeat").getBoundingClientRect().top + scrollY - $("#finder").offsetHeight - 6;
+    if (scrollY > y) scrollTo({top: y});
+  }
+}
+
+let drawn = 0;
+function drawMore() {
+  const end = Math.min(list.length, drawn + SETTINGS.PAGE_SIZE);
+  const frag = document.createDocumentFragment();
+  for (let i = drawn; i < end; i++) frag.appendChild(card(list[i]));
+  $("#cgrid").appendChild(frag);
+  drawn = end;
+}
+new IntersectionObserver(es => { if (es[0].isIntersecting && drawn < list.length) drawMore(); },
+  {rootMargin: "800px 0px"}).observe($("#sentinel"));
+
+function card(c) {
+  const b = document.createElement("button");
+  b.className = "cc" + (c.xmas ? " xmas" : "");
+  b.dataset.c = c._i;
+  const pics = c.items.slice(0, 3);
+  // order so the first flavor sits in front
+  const fan = pics.length
+    ? [pics[1], pics[2], pics[0]].filter(Boolean).map(p => `<img src="${p.img}" alt="" loading="lazy" decoding="async">`).join("")
+    : `<div class="ph">${CAT[c.cat]?.emoji || "🐒"}</div>`;
+  b.innerHTML = `${c.isNew ? '<span class="new">NEW</span>' : ""}
+    <div class="fan">${fan}</div>
+    <div class="ct"><div class="cat">${esc(catLabel(c.cat))}</div>
+      <h3>${hl(c.name, ui.terms)}</h3>
+      <div class="n">${c.items.length ? c.items.length + " flavors · " + money(SETTINGS.PRICE) : "Dropping soon"}</div></div>`;
+  return b;
+}
+
+function xmasFeature() {
+  const sets = COLLECTIONS.filter(c => c.xmas);
+  const items = sets.flatMap(c => c.items.map((it, k) => ({c, k, it})));
+  const tiles = items.length
+    ? items.slice(0, 16).map(f => `<button class="fl" data-c="${f.c._i}" data-k="${f.k}"><img src="${f.it.img}" alt="" loading="lazy"><div>${esc(f.it.name)}<small>${code(f.c, f.k)}</small></div></button>`).join("")
+    : ["🎁 Candy Cane", "🍪 Gingerbread", "☕ Hot Cocoa", "⛄ Sugar Cookie", "🍬 Peppermint"].map(t => {
+        const [e, ...n] = t.split(" "); return `<div class="soon"><div><div class="gift">${e}</div><b>${n.join(" ")}</b><span>dropping soon</span></div></div>`; }).join("");
+  return `<section class="xfeat"><div class="snow"></div>
+    <div class="hd"><div><h2>CHRISTMAS <span>PREMADES</span></h2><p>${items.length ? items.length + " holiday designs. Lock yours in before the rush." : "Holiday sets dropping soon."}</p></div>
+    ${items.length ? `<button class="all" data-cat="christmas">See all →</button>` : ""}</div>
+    <div class="rail">${tiles}</div></section>`;
+}
+function addSnow(sn) {
+  if (!sn) return;
+  for (let k = 0; k < 22; k++) {
+    const f = document.createElement("i");
+    f.textContent = Math.random() > .5 ? "❄" : "•";
+    Object.assign(f.style, {left: Math.random()*100 + "%", fontSize: (6 + Math.random()*11) + "px",
+      animationDuration: (6 + Math.random()*8) + "s", animationDelay: (-Math.random()*12) + "s"});
+    sn.appendChild(f);
+  }
+}
+
+/* clicks (one delegated handler: fast with hundreds of cards) */
+document.addEventListener("click", e => {
+  const t = e.target;
+  const fl = t.closest(".fl[data-c]"); if (fl) return openOrder(+fl.dataset.c, +fl.dataset.k);
+  const cc = t.closest(".cc"); if (cc) return openOrder(+cc.dataset.c, null);
+  if (t.closest(".xfeat .all")) { ui.cat = "christmas"; render(true); syncHash(); return; }
+  if (t.id === "moreFl") { ui.flavorLimit += 21; render(); return; }
+  if (t.id === "reset" || t.id === "emptyReset") { clearSearch(); ui.cat = "all"; render(true); syncHash(); }
+});
+
+/* search: instant, debounced */
+let tmr;
+$("#q").addEventListener("input", e => {
+  $("#sbox").classList.toggle("has", !!e.target.value);
+  clearTimeout(tmr);
+  tmr = setTimeout(() => {
+    ui.q = e.target.value.trim(); ui.terms = norm(ui.q).split(" ").filter(Boolean);
+    ui.flavorLimit = 21; ui.limit = SETTINGS.PAGE_SIZE; render(true); syncHash();
+  }, 120);
+});
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
+function clearSearch() { $("#q").value = ""; ui.q = ""; ui.terms = []; $("#sbox").classList.remove("has"); }
+$("#clr").onclick = () => { clearSearch(); render(); syncHash(); $("#q").focus(); };
+$("#sort").onchange = e => { ui.sort = e.target.value; render(true); };
+
+/* back to top */
+addEventListener("scroll", () => $("#toTop").classList.toggle("show", scrollY > 900), {passive: true});
+$("#toTop").onclick = () => scrollTo({top: 0, behavior: "smooth"});
+
+/* ================= LINKS: #cat=candy  #q=mango  #c=cereal-box ================= */
+let openId = null;
+function syncHash() {
+  const p = new URLSearchParams();
+  if (openId) p.set("c", openId);
+  else { if (ui.cat !== "all") p.set("cat", ui.cat); if (ui.q) p.set("q", ui.q); }
+  const h = p.toString();
+  history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+}
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (p.get("cat") && (CAT[p.get("cat")])) ui.cat = p.get("cat");
+  if (p.get("q")) { $("#q").value = p.get("q"); ui.q = p.get("q"); ui.terms = norm(ui.q).split(" ").filter(Boolean); $("#sbox").classList.add("has"); }
+  render();
+  const c = COLLECTIONS.find(x => x.id === p.get("c"));
+  if (c) openOrder(c._i, null);
+}
+
+/* ================= ORDER SHEET ================= */
+const st = {ci: -1, sel: [], logo: null, qr: null, packs: 1};
+const sheet = $("#sheet"), panel = $("#panel");
+
+function openOrder(ci, fi) {
+  const c = COLLECTIONS[ci];
+  if (!c.items.length) { toast("This set is dropping soon"); return; }
+  if (st.ci !== ci) st.sel = [];
+  st.ci = ci;
+  if (fi !== null) st.sel = [fi];
+  panel.classList.toggle("xmas", c.xmas);
+  $("#oTitle").textContent = c.name;
+  $("#oSub").innerHTML = `<b>${esc(catLabel(c.cat))}</b> · ${c.items.length} flavors · ${SETTINGS.BAGS_PER_PACK} bags ${money(SETTINGS.PRICE)}`;
+  $("#flvHint").textContent = SETTINGS.MAX_FLAVORS > 1
+    ? `Pick up to ${SETTINGS.MAX_FLAVORS} flavors. Your bags get split across them.` : "Tap the flavor you want on your bags.";
+  $("#fgrid").innerHTML = c.items.map((it, i) =>
+    `<button type="button" class="fopt" data-i="${i}"><img src="${it.img}" alt="" loading="lazy"><span>${esc(it.name)}</span></button>`).join("");
+  $("#form").style.display = ""; $("#doneView").style.display = "none"; $("#pf").style.display = "";
+  $("#err").style.display = "none";
+  renderFlavor(); renderTotals(); check();
+  sheet.classList.add("open"); sheet.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lock");
+  $("#pb").scrollTop = 0;
+  openId = c.id; syncHash();
+}
+$("#fgrid").addEventListener("click", e => { const b = e.target.closest(".fopt"); if (b) toggleFlavor(+b.dataset.i); });
+function closeOrder() {
+  sheet.classList.remove("open"); sheet.setAttribute("aria-hidden", "true"); document.body.classList.remove("lock");
+  openId = null; syncHash();
+}
+sheet.querySelectorAll("[data-close]").forEach(b => b.onclick = closeOrder);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("open")) closeOrder(); });
+$("#shareSet").onclick = async () => {
+  const c = COLLECTIONS[st.ci];
+  const url = location.origin + location.pathname + "#c=" + c.id;
+  try { if (navigator.share) { await navigator.share({title: "Mylar Monkey · " + c.name, url}); return; } } catch (_) { return; }
+  try { await navigator.clipboard.writeText(url); toast("Link copied ✓"); } catch (_) { toast(url); }
+};
+
+function toggleFlavor(i) {
+  const k = st.sel.indexOf(i);
+  if (k > -1) st.sel.splice(k, 1);
+  else if (SETTINGS.MAX_FLAVORS === 1) st.sel = [i];
+  else if (st.sel.length < SETTINGS.MAX_FLAVORS) st.sel.push(i);
+  else toast(`Max ${SETTINGS.MAX_FLAVORS} flavors per order`);
+  renderFlavor(); check();
+}
+function renderFlavor() {
+  const c = COLLECTIONS[st.ci];
+  document.querySelectorAll(".fopt").forEach(b => b.classList.toggle("sel", st.sel.includes(+b.dataset.i)));
+  $("#fgrid").classList.toggle("full", SETTINGS.MAX_FLAVORS > 1 && st.sel.length >= SETTINGS.MAX_FLAVORS);
+  const pv = $("#flvPreview");
+  if (!st.sel.length) { pv.hidden = true; return; }
+  pv.hidden = false;
+  pv.querySelector("img").src = c.items[st.sel[0]].img;
+  pv.querySelector("b").textContent = st.sel.map(i => c.items[i].name).join(" + ");
+  pv.querySelector("span").textContent = st.sel.map(i => code(c, i)).join(" · ");
+}
+
+function bindUpload(inputId, dropId, key, label) {
+  $(inputId).addEventListener("change", e => {
+    const f = e.target.files[0]; if (!f) return;
+    if (f.size > 15 * 1024 * 1024) { toast("File too big. Max 15MB"); e.target.value = ""; return; }
+    st[key] = f;
+    const d = $(dropId);
+    d.classList.add("has");
+    const t = d.querySelector(".thumb");
+    t.style.backgroundImage = `url("${URL.createObjectURL(f)}")`; t.textContent = "";
+    d.querySelector("b").textContent = f.name.length > 26 ? f.name.slice(0, 24) + "…" : f.name;
+    d.querySelector("small").textContent = "Tap to change " + label;
+    check();
+  });
+}
+bindUpload("#logoFile", "#logoDrop", "logo", "logo");
+bindUpload("#qrFile", "#qrDrop", "qr", "QR");
+["#qrLink", "#cName", "#cContact", "#cEmail"].forEach(id => $(id).addEventListener("input", e => { e.target.classList.remove("bad"); check(); }));
+
+$("#qMinus").onclick = () => { st.packs = Math.max(1, st.packs - 1); renderTotals(); };
+$("#qPlus").onclick = () => { st.packs = Math.min(SETTINGS.MAX_PACKS, st.packs + 1); renderTotals(); };
+function renderTotals() {
+  $("#qOut").textContent = st.packs;
+  const bags = st.packs * SETTINGS.BAGS_PER_PACK;
+  $("#qBags").textContent = bags;
+  $("#tot").textContent = money(st.packs * SETTINGS.PRICE);
+  $("#totSub").textContent = bags + " bags · shipped";
+}
+const validLink = v => /^(https?:\/\/)?[\w-]+(\.[\w-]+)+\S*$/i.test(v.trim());
+function check() {
+  $("#bFlavor").classList.toggle("done", st.sel.length > 0);
+  $("#bLogo").classList.toggle("done", !!st.logo);
+  $("#bQR").classList.toggle("done", !!st.qr || validLink($("#qrLink").value));
+  $("#bInfo").classList.toggle("done", !!($("#cName").value.trim() && $("#cContact").value.trim()));
+}
+
+$("#go").onclick = async () => {
+  const errs = [];
+  if (!st.sel.length) errs.push(["#bFlavor", "Pick a flavor"]);
+  if (!st.logo) errs.push(["#bLogo", "Upload your logo"]);
+  const link = $("#qrLink").value.trim();
+  if (!st.qr && !validLink(link)) errs.push(["#bQR", "Add your QR image or link"]);
+  if (!$("#cName").value.trim()) { $("#cName").classList.add("bad"); errs.push(["#bInfo", "Add your name / brand"]); }
+  if (!$("#cContact").value.trim()) { $("#cContact").classList.add("bad"); errs.push(["#bInfo", "Add your Instagram or phone"]); }
+  if (errs.length) {
+    $("#err").textContent = "⚠ " + errs.map(e => e[1]).join(" · ");
+    $("#err").style.display = "block";
+    document.querySelector(errs[0][0]).scrollIntoView({behavior:"smooth", block:"start"});
+    return;
+  }
+  $("#err").style.display = "none";
+  const c = COLLECTIONS[st.ci];
+  const order = {
+    id: "MM" + Date.now().toString(36).slice(-4).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase(),
+    collection: c.name,
+    flavors: st.sel.map(i => `${c.items[i].name} (${code(c, i)})`),
+    flavorImgs: st.sel.map(i => c.items[i].img),
+    packs: st.packs, bags: st.packs * SETTINGS.BAGS_PER_PACK, total: st.packs * SETTINGS.PRICE,
+    qrLink: link, name: $("#cName").value.trim(), contact: $("#cContact").value.trim(),
+    email: $("#cEmail").value.trim(), notes: $("#cNotes").value.trim(),
+  };
+  const go = $("#go"); go.disabled = true; go.textContent = "SENDING…";
+  let sent = false;
+  if (SETTINGS.ORDER_ENDPOINT) {
+    try {
+      const fd = new FormData();
+      fd.append("order_id", order.id); fd.append("collection", order.collection);
+      fd.append("flavors", order.flavors.join(", ")); fd.append("packs", order.packs);
+      fd.append("bags", order.bags); fd.append("total", money(order.total));
+      fd.append("qr_link", order.qrLink || "(uploaded image)"); fd.append("name", order.name);
+      fd.append("contact", order.contact); fd.append("email", order.email); fd.append("notes", order.notes);
+      if (order.email) fd.append("_replyto", order.email);
+      fd.append("logo", st.logo);
+      if (st.qr) fd.append("qr", st.qr);
+      const r = await fetch(SETTINGS.ORDER_ENDPOINT, {method:"POST", body:fd, headers:{Accept:"application/json"}});
+      sent = r.ok;
+    } catch (_) { sent = false; }
+  }
+  go.disabled = false; go.textContent = "PLACE ORDER →";
+  await showDone(order, sent);
+};
+
+/* ---------- success + order ticket ---------- */
+function loadImg(src) {
+  return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+}
+async function makeTicket(o) {
+  const W = 1080, H = 1500, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d");
+  try { await document.fonts.load("80px Anton"); await document.fonts.load("bold 20px 'Space Mono'"); } catch (_) {}
+  x.fillStyle = "#0b0b0a"; x.fillRect(0, 0, W, H);
+  const stripe = y => { x.save(); x.fillStyle = "#000"; x.fillRect(0, y, W, 34); x.fillStyle = "#d7ff1a";
+    for (let i = -60; i < W + 60; i += 72) { x.beginPath(); x.moveTo(i, y + 34); x.lineTo(i + 36, y + 34); x.lineTo(i + 70, y); x.lineTo(i + 34, y); x.fill(); }
+    x.restore(); };
+  stripe(0); stripe(H - 34);
+  x.textAlign = "center";
+  x.font = "110px Anton, Impact"; x.fillStyle = "#f4f2ea"; x.fillText("MYLAR", W/2 - 190, 170);
+  x.strokeStyle = "#d7ff1a"; x.lineWidth = 3; x.strokeText("MONKEY", W/2 + 200, 170);
+  x.font = "bold 30px 'Space Mono', monospace"; x.fillStyle = "#ff4a12"; x.fillText("ORDER TICKET  #" + o.id, W/2, 230);
+  const imgs = await Promise.all(o.flavorImgs.slice(0, 4).map(loadImg));
+  const n = imgs.length, fw = n === 1 ? 420 : Math.min(300, (W - 120 - (n - 1) * 20) / n), fh = fw * 4 / 3;
+  const sx = (W - (n * fw + (n - 1) * 20)) / 2;
+  imgs.forEach((im, i) => {
+    const px = sx + i * (fw + 20), py = 280;
+    x.fillStyle = "#fff"; x.fillRect(px - 6, py - 6, fw + 12, fh + 12);
+    if (im) x.drawImage(im, px, py, fw, fh);
+  });
+  let y = 280 + fh + 70;
+  x.font = "52px Anton, Impact"; x.fillStyle = "#f4f2ea";
+  const fl = o.flavors.map(f => f.replace(/ \(.+\)$/, "")).join(" + ");
+  x.fillText(fl.length > 34 ? fl.slice(0, 33) + "…" : fl, W/2, y);
+  x.font = "bold 26px 'Space Mono', monospace"; x.fillStyle = "#9a978c";
+  x.fillText(o.collection.toUpperCase() + "  ·  " + o.flavors.map(f => (f.match(/\((.+)\)/) || [,""])[1]).join(" "), W/2, y + 44);
+  y += 90;
+  const box = async (file, bx, label, col) => {
+    x.setLineDash([14, 10]); x.strokeStyle = col; x.lineWidth = 4; x.strokeRect(bx, y, 300, 300); x.setLineDash([]);
+    if (file) { const im = await loadImg(URL.createObjectURL(file));
+      if (im) { const s = Math.min(260 / im.width, 260 / im.height); x.drawImage(im, bx + 150 - im.width*s/2, y + 150 - im.height*s/2, im.width*s, im.height*s); } }
+    else { x.font = "bold 24px 'Space Mono', monospace"; x.fillStyle = col; x.fillText("QR LINK:", bx + 150, y + 130);
+      x.font = "20px 'Space Mono', monospace"; x.fillStyle = "#f4f2ea"; const l = o.qrLink.replace(/^https?:\/\//, "");
+      x.fillText(l.length > 22 ? l.slice(0, 21) + "…" : l, bx + 150, y + 170); }
+    x.font = "30px Anton, Impact"; x.fillStyle = col; x.fillText(label, bx + 150, y + 345);
+  };
+  await box(st.logo, W/2 - 330, "YOUR LOGO", "#d7ff1a");
+  await box(st.qr, W/2 + 30, "YOUR QR", "#ff4a12");
+  y += 400;
+  x.save(); x.translate(W/2, y + 60); x.rotate(-0.025);
+  x.fillStyle = "#ff4a12"; x.fillRect(-322, -52, 660, 120);
+  x.fillStyle = "#d7ff1a"; x.fillRect(-330, -60, 660, 120);
+  x.fillStyle = "#000"; x.font = "84px Anton, Impact"; x.fillText(money(o.total) + " SHIPPED", 0, 32); x.restore();
+  x.font = "bold 28px 'Space Mono', monospace"; x.fillStyle = "#f4f2ea";
+  x.fillText(o.bags + " BAGS  ·  " + o.name.toUpperCase().slice(0, 20) + "  ·  " + o.contact.slice(0, 20), W/2, y + 175);
+  x.fillStyle = "#9a978c"; x.font = "24px 'Space Mono', monospace"; x.fillText("mylarmonkey.com  ·  delivered in 3-5 business days", W/2, y + 220);
+  return cv;
+}
+
+async function showDone(o, sent) {
+  $("#form").style.display = "none"; $("#pf").style.display = "none"; $("#doneView").style.display = "block";
+  $("#pb").scrollTop = 0;
+  const msg = `Hi Mylar Monkey! New order #${o.id}\n${o.collection}: ${o.flavors.join(", ")}\n${o.bags} bags, ${money(o.total)} shipped\nQR: ${o.qrLink || "image attached"}\nName: ${o.name} · ${o.contact}${o.email ? " · " + o.email : ""}${o.notes ? "\nNotes: " + o.notes : ""}`;
+  $("#doneMsg").innerHTML = sent
+    ? `Order <b>#${o.id}</b> received with your logo + QR. We'll message <b>${esc(o.contact)}</b> with a proof shortly.`
+    : `Last step: send this ticket plus your logo and QR files in our DM so we can start your proof. Order <b>#${o.id}</b>.`;
+  let blob = null;
+  $("#ticketImg").style.display = "";
+  try {
+    const cv = await makeTicket(o);
+    $("#ticketImg").src = cv.toDataURL("image/jpeg", .9);
+    blob = await new Promise(r => cv.toBlob(r, "image/jpeg", .9));
+  } catch (_) { $("#ticketImg").style.display = "none"; }
+  const btns = $("#doneBtns"); btns.innerHTML = "";
+  const add = (txt, cls, fn) => { const b = document.createElement("button"); b.className = "btn " + cls; b.textContent = txt; b.onclick = fn; btns.appendChild(b); };
+  const files = [blob && new File([blob], `mylar-monkey-order-${o.id}.jpg`, {type:"image/jpeg"}), st.logo, st.qr].filter(Boolean);
+  if (!sent) {
+    const canShare = !!(navigator.canShare && navigator.canShare({files}));
+    if (canShare) add("SHARE TICKET + FILES →", "", async () => {
+      try { await navigator.clipboard.writeText(msg); } catch (_) {}
+      try { await navigator.share({files, text: msg}); } catch (_) {}
+    });
+    add("COPY ORDER & OPEN DM →", canShare ? "ghost" : "", async () => {
+      try { await navigator.clipboard.writeText(msg); toast("Order copied. Paste it in the DM ✓"); } catch (_) { toast("Mention order #" + o.id + " in your DM"); }
+      setTimeout(() => window.open(SETTINGS.DM_URL, "_blank"), 600);
+    });
+    if (blob) add("SAVE TICKET IMAGE", "ghost", () => {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `mylar-monkey-order-${o.id}.jpg`; a.click();
+    });
+  }
+  add("ORDER ANOTHER DESIGN", "ghost", () => { closeOrder(); resetForm(); });
+}
+function resetForm() {
+  Object.assign(st, {sel:[], logo:null, qr:null, packs:1});
+  ["#logoFile", "#qrFile", "#qrLink", "#cNotes"].forEach(id => $(id).value = "");
+  [["#logoDrop", "YOUR<br>LOGO", "Tap to upload logo", "PNG · JPG · SVG · max 15MB"], ["#qrDrop", "YOUR<br>QR", "Tap to upload QR", "PNG · JPG · max 15MB"]]
+    .forEach(([d, t, b, s]) => { const el = $(d); el.classList.remove("has"); const th = el.querySelector(".thumb");
+      th.style.backgroundImage = ""; th.innerHTML = t; el.querySelector("b").textContent = b; el.querySelector("small").textContent = s; });
+  renderTotals(); check();
+}
+function toast(t) {
+  const el = $("#toast"); el.textContent = t; el.classList.add("show");
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+
+readHash();
+</script>
+</body>
+</html>
