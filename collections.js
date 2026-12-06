@@ -8,6 +8,7 @@
      name    : shown on the card
      cat     : one of the category ids below
      prefix  : 2-5 letters for design codes (MM-CRL-01 …)
+     price   : optional, overrides the default $199 (e.g. price: 179)
      isNew   : true = gets a NEW badge and shows first under "Newest"
      items   : the flavors: { img: "designs/file.jpg", name: "Flavor name" }
 
@@ -26,6 +27,19 @@ const CATEGORIES = [
 ];
 
 const COLLECTIONS = [
+  { id: "christmas-premades", name: "Christmas Premades", cat: "christmas", prefix: "XMS", price: 179, isNew: true, items: [
+    { img: "designs/xmas-01.jpg", name: "Christmas Crunch" },
+    { img: "designs/xmas-02.jpg", name: "Gingerbread Cookies" },
+    { img: "designs/xmas-03.jpg", name: "Christmas Sweater Crunch" },
+    { img: "designs/xmas-04.jpg", name: "Santa's Sleigh Crunch" },
+    { img: "designs/xmas-05.jpg", name: "Gift Box Crunch" },
+    { img: "designs/xmas-06.jpg", name: "Hot Chocolate Candies" },
+    { img: "designs/xmas-07.jpg", name: "Holiday Frosting Crunch" },
+    { img: "designs/xmas-08.jpg", name: "White Chocolate Peppermint" },
+    { img: "designs/xmas-09.jpg", name: "Holly Jolly Rice Treats" },
+    { img: "designs/xmas-10.jpg", name: "Holiday Mint Candies" },
+  ]},
+
   /* ---------- CHRISTMAS (add sets here, they pin to the top) ----------
   { id: "xmas-treats", name: "Christmas Treats", cat: "christmas", prefix: "XMS", isNew: true, items: [
     { img: "designs/xmas-01.jpg", name: "Candy Cane Crunch" },

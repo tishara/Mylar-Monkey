@@ -254,7 +254,7 @@ label.l{font-size:11px;color:var(--mute);display:block;margin-bottom:4px}
 <body>
 
 <div class="hazard"></div>
-<div class="ticker"><span>128 BAGS <b>✦</b> $199 SHIPPED <b>✦</b> UPLOAD YOUR LOGO + QR <b>✦</b> DELIVERED IN 3-5 BUSINESS DAYS <b>✦</b> CHRISTMAS PREMADES PINNED AT THE TOP <b>✦</b> NEW SETS EVERY WEEK <b>✦</b></span></div>
+<div class="ticker"><span>128 BAGS <b>✦</b> $199 SHIPPED <b>✦</b> 🎄 CHRISTMAS SETS ONLY $179 <b>✦</b> UPLOAD YOUR LOGO + QR <b>✦</b> DELIVERED IN 3-5 BUSINESS DAYS <b>✦</b> CHRISTMAS PREMADES PINNED AT THE TOP <b>✦</b> NEW SETS EVERY WEEK <b>✦</b></span></div>
 
 <header class="hero">
   <h1 class="logo"><span class="m1">MYLAR </span><span class="m2">MONKEY</span></h1>
@@ -350,7 +350,7 @@ label.l{font-size:11px;color:var(--mute);display:block;margin-bottom:4px}
             <button type="button" id="qMinus" aria-label="Fewer">−</button>
             <output id="qOut">1</output>
             <button type="button" id="qPlus" aria-label="More">+</button>
-            <div class="t"><span id="qBags">128</span> bags<br>$199 per 128 bags</div>
+            <div class="t"><span id="qBags">128</span> bags<br><span id="qEach">$199</span> per 128 bags</div>
           </div>
         </div>
 
@@ -405,6 +405,7 @@ const SETTINGS = {
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
 const money = n => "$" + n.toLocaleString("en-US");
+const priceOf = c => (c && c.price) || SETTINGS.PRICE;
 const code = (c, i) => `MM-${c.prefix}-${String(i + 1).padStart(2, "0")}`;
 const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -534,7 +535,7 @@ function card(c) {
     <div class="fan">${fan}</div>
     <div class="ct"><div class="cat">${esc(catLabel(c.cat))}</div>
       <h3>${hl(c.name, ui.terms)}</h3>
-      <div class="n">${c.items.length ? c.items.length + " flavors · " + money(SETTINGS.PRICE) : "Dropping soon"}</div></div>`;
+      <div class="n">${c.items.length ? c.items.length + " flavors · " + money(priceOf(c)) : "Dropping soon"}</div></div>`;
   return b;
 }
 
@@ -546,7 +547,7 @@ function xmasFeature() {
     : ["🎁 Candy Cane", "🍪 Gingerbread", "☕ Hot Cocoa", "⛄ Sugar Cookie", "🍬 Peppermint"].map(t => {
         const [e, ...n] = t.split(" "); return `<div class="soon"><div><div class="gift">${e}</div><b>${n.join(" ")}</b><span>dropping soon</span></div></div>`; }).join("");
   return `<section class="xfeat"><div class="snow"></div>
-    <div class="hd"><div><h2>CHRISTMAS <span>PREMADES</span></h2><p>${items.length ? items.length + " holiday designs. Lock yours in before the rush." : "Holiday sets dropping soon."}</p></div>
+    <div class="hd"><div><h2>CHRISTMAS <span>PREMADES</span></h2><p>${items.length ? items.length + " holiday designs · 128 bags " + money(priceOf(sets[0])) + " shipped. Lock yours in before the rush." : "Holiday sets dropping soon."}</p></div>
     ${items.length ? `<button class="all" data-cat="christmas">See all →</button>` : ""}</div>
     <div class="rail">${tiles}</div></section>`;
 }
@@ -620,7 +621,7 @@ function openOrder(ci, fi) {
   if (fi !== null) st.sel = [fi];
   panel.classList.toggle("xmas", c.xmas);
   $("#oTitle").textContent = c.name;
-  $("#oSub").innerHTML = `<b>${esc(catLabel(c.cat))}</b> · ${c.items.length} flavors · ${SETTINGS.BAGS_PER_PACK} bags ${money(SETTINGS.PRICE)}`;
+  $("#oSub").innerHTML = `<b>${esc(catLabel(c.cat))}</b> · ${c.items.length} flavors · ${SETTINGS.BAGS_PER_PACK} bags ${money(priceOf(c))}`;
   $("#flvHint").textContent = SETTINGS.MAX_FLAVORS > 1
     ? `Pick up to ${SETTINGS.MAX_FLAVORS} flavors. Your bags get split across them.` : "Tap the flavor you want on your bags.";
   $("#fgrid").innerHTML = c.items.map((it, i) =>
@@ -691,7 +692,8 @@ function renderTotals() {
   $("#qOut").textContent = st.packs;
   const bags = st.packs * SETTINGS.BAGS_PER_PACK;
   $("#qBags").textContent = bags;
-  $("#tot").textContent = money(st.packs * SETTINGS.PRICE);
+  $("#tot").textContent = money(st.packs * priceOf(COLLECTIONS[st.ci]));
+  $("#qEach").textContent = money(priceOf(COLLECTIONS[st.ci]));
   $("#totSub").textContent = bags + " bags · shipped";
 }
 const validLink = v => /^(https?:\/\/)?[\w-]+(\.[\w-]+)+\S*$/i.test(v.trim());
@@ -723,7 +725,7 @@ $("#go").onclick = async () => {
     collection: c.name,
     flavors: st.sel.map(i => `${c.items[i].name} (${code(c, i)})`),
     flavorImgs: st.sel.map(i => c.items[i].img),
-    packs: st.packs, bags: st.packs * SETTINGS.BAGS_PER_PACK, total: st.packs * SETTINGS.PRICE,
+    packs: st.packs, bags: st.packs * SETTINGS.BAGS_PER_PACK, total: st.packs * priceOf(c),
     qrLink: link, name: $("#cName").value.trim(), contact: $("#cContact").value.trim(),
     email: $("#cEmail").value.trim(), notes: $("#cNotes").value.trim(),
   };
