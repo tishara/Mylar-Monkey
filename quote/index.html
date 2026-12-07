@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get a Quote · Mylar Monkey</title>
+<meta name="description" content="Request a quote for premade bags, custom design, custom printing, t-shirt printing or 3D animation videos.">
+<meta name="theme-color" content="#041516">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+body{background-image:linear-gradient(rgba(215,255,26,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(215,255,26,.045) 1px,transparent 1px);background-size:56px 56px}
+.qhero{padding:48px 0 26px}
+.qhero .lead{margin:14px 0 18px}
+.status{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-family:var(--mono);font-size:11.5px;color:#cfdad7;background:rgba(10,43,43,.6)}
+.status i{width:8px;height:8px;border-radius:50%;background:#ffb020;box-shadow:0 0 8px #ffb020}
+.layout{display:grid;gap:22px;align-items:start;padding-bottom:110px}
+@media(min-width:1000px){.layout{grid-template-columns:1fr 340px;padding-bottom:60px}}
+
+/* spec-sheet blocks */
+.blk{position:relative;background:rgba(8,33,34,.92);border:1px solid var(--line2);border-radius:18px;padding:22px 18px;margin-bottom:18px;scroll-margin-top:calc(var(--hdr,64px) + 16px)}
+@media(min-width:700px){.blk{padding:26px 26px}}
+.blk::before,.blk::after{content:"";position:absolute;width:20px;height:20px;border:2.5px solid var(--lime)}
+.blk::before{left:-2px;top:-2px;border-right:0;border-bottom:0;border-top-left-radius:16px}
+.blk::after{right:-2px;bottom:-2px;border-left:0;border-top:0;border-bottom-right-radius:16px}
+.blk h2{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.18em;color:var(--lime);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.blk h2 .ok{margin-left:auto;color:var(--lime);font-size:11px;opacity:0;transition:.2s}
+.blk.done h2 .ok{opacity:1}
+.lab{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#d6e0dd;margin:16px 0 7px}
+.lab:first-child{margin-top:0}
+.lab em{font-style:normal;color:var(--lime)}
+.lab small{text-transform:none;letter-spacing:0;color:var(--mute);font-family:var(--body);font-size:11.5px}
+.f{width:100%;background:#0c3433;border:1.5px solid rgba(255,255,255,.08);border-radius:12px;color:var(--white);font-size:16px;padding:13px 14px;outline:none;transition:border-color .15s,background .15s;-webkit-appearance:none;appearance:none}
+.f::placeholder{color:#6f938f}
+.f:focus{border-color:var(--lime);background:#0e3b3a}
+.f.bad{border-color:var(--orange)}
+select.f{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23d7ff1a' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+select.f option{background:#0c3433;color:#fff}
+textarea.f{min-height:140px;resize:vertical;line-height:1.5}
+.count{font-family:var(--mono);font-size:10.5px;color:var(--mute);text-align:right;margin-top:5px}
+.row{display:grid;gap:12px}
+@media(min-width:640px){.row.c2{grid-template-columns:1fr 1fr}.row.c3{grid-template-columns:repeat(3,1fr)}}
+.row>div>.lab{margin-top:16px}
+
+/* chips */
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.chips.svc{grid-template-columns:repeat(5,1fr)}}
+.chips.sm{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:86px;padding:12px 8px;
+  border:1.5px dashed rgba(215,255,26,.3);border-radius:12px;background:rgba(255,255,255,.02);font-weight:600;font-size:13px;line-height:1.2;transition:.15s;user-select:none}
+.chip span{font-size:24px}
+.chip small{font-weight:400;font-size:10.5px;color:var(--mute)}
+.chip:hover{border-color:var(--lime)}
+.chip.on{border-style:solid;border-color:var(--lime);background:rgba(215,255,26,.1);box-shadow:0 0 0 1px var(--lime) inset}
+.chip.on::after{content:"✓";position:absolute;top:6px;right:7px;width:18px;height:18px;border-radius:50%;background:var(--lime);color:#000;font-size:11px;display:grid;place-items:center}
+.chips.sm .chip{min-height:0;flex-direction:row;padding:9px 13px;font-size:13px;border-radius:99px}
+.chips.sm .chip.on::after{display:none}
+.chips.sm .chip.on{background:var(--lime);color:#071a0b}
+.chips.bad .chip{border-color:var(--orange)}
+
+/* conditional service panels */
+.svc-panel{display:none;margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(215,255,26,.035)}
+.svc-panel.show{display:block;animation:fade .2s}
+.svc-panel>b{font-family:var(--display);font-weight:400;font-size:14px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.svc-panel .hint{font-size:12px;color:var(--mute)}
+
+/* uploads */
+.drop{position:relative;display:flex;align-items:center;gap:14px;border:2px dashed rgba(215,255,26,.4);border-radius:14px;padding:18px;background:rgba(215,255,26,.03);cursor:pointer;transition:.15s}
+.drop:hover,.drop.drag{border-color:var(--lime);background:rgba(215,255,26,.08)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop .ico{width:50px;height:50px;border-radius:12px;background:var(--lime);color:#000;display:grid;place-items:center;font-size:24px;flex:none}
+.drop b{display:block;font-size:14px}
+.drop small{font-size:12px;color:var(--mute)}
+.files{display:grid;gap:8px;margin-top:10px}
+.file{display:flex;align-items:center;gap:10px;background:#0c3433;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 10px;font-size:13px}
+.file .th{width:38px;height:38px;border-radius:8px;background:#000 center/cover no-repeat;flex:none;display:grid;place-items:center;font-size:10px;color:var(--mute)}
+.file .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file small{color:var(--mute);flex:none}
+.file button{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);flex:none}
+
+/* submit */
+.submit{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:6px}
+.submit .btn{font-size:16px;padding:15px 26px;box-shadow:0 0 30px rgba(215,255,26,.3)}
+.fine{font-size:12px;color:var(--mute);margin-top:14px;max-width:640px}
+.err{display:none;margin-top:12px;color:var(--orange);font-size:13px;font-weight:600}
+
+/* summary */
+.sum{display:none}
+@media(min-width:1000px){.sum{display:block;position:sticky;top:calc(var(--hdr,64px) + 18px)}}
+.sum .card{padding:20px}
+.sum h3{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.16em;color:var(--lime);text-transform:uppercase}
+.meter{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),#8ef51a);transition:width .3s}
+.sum .pct{font-size:12px;color:var(--mute)}
+.sum ul{list-style:none;margin:16px 0;display:grid;gap:10px;font-size:13px}
+.sum li{display:flex;gap:10px;align-items:flex-start}
+.sum li i{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;font-size:11px}
+.sum li.ok i{background:var(--lime);border-color:var(--lime);color:#000}
+.sum li a:hover{color:var(--lime)}
+.sum .picked{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sum .picked span{font-size:11px;background:rgba(215,255,26,.12);color:var(--lime);border-radius:6px;padding:3px 7px}
+.sum .help{margin-top:14px;font-size:12.5px;color:var(--mute)}
+.sum .help a{color:var(--lime);font-weight:600}
+/* mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(6,32,31,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}
+.mbar .meter{flex:1;margin:0}
+.mbar small{font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap}
+@media(min-width:1000px){.mbar{display:none}}
+
+/* success */
+.doneview{display:none}
+.doneview.show{display:block;animation:fade .3s}
+.doneview .ref{font-family:var(--mono);font-size:13px;color:var(--lime)}
+.doneview pre{white-space:pre-wrap;font-family:var(--mono);font-size:12px;background:#0c3433;border-radius:12px;padding:14px;color:#cfdad7;margin:16px 0;max-height:280px;overflow:auto}
+</style>
+</head>
+<body data-page="quote">
+
+<section class="qhero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../">Home</a> / Get a Quote</div>
+    <span class="eyebrow">Mylar Monkey // quote request · spec sheet</span>
+    <h1 class="h1" style="margin-top:14px">Get a <span class="lime">quote</span></h1>
+    <p class="lead">Tell us exactly what you're building: premade bags, custom design, printing, apparel or animation. The more spec you give us, the sharper the number.</p>
+    <div class="status"><i></i> Send your brief any time. We reply by Instagram, email or WhatsApp.</div>
+    <p class="mute" style="font-size:13px;margin-top:22px">Start with what you need, your name and email. Add sizes, quantities and delivery details if you know them; we can confirm the rest with you.</p>
+  </div>
+</section>
+
+<div class="wrap layout">
+  <form id="qf" novalidate>
+    <!-- 01 PROJECT -->
+    <div class="blk" id="b1">
+      <h2>[ 01 ] The project <span class="ok">✓ done</span></h2>
+      <span class="lab">Service required <em>*</em> <small>· select all that apply</small></span>
+      <div class="chips svc" id="svcChips">
+        <button type="button" class="chip" data-svc="premades"><span>🛍️</span>Premade Bags<small>from $179</small></button>
+        <button type="button" class="chip" data-svc="design"><span>🎨</span>Custom Design<small>from $20</small></button>
+        <button type="button" class="chip" data-svc="printing"><span>🖨️</span>Custom Printing<small>$199 / 128</small></button>
+        <button type="button" class="chip" data-svc="tshirts"><span>👕</span>T-Shirts &amp; Merch<small>quote</small></button>
+        <button type="button" class="chip" data-svc="animation"><span>🎬</span>Animation<small>quote</small></button>
+      </div>
+
+      <!-- service specific -->
+      <div class="svc-panel" data-panel="premades">
+        <b>🛍️ Premade bags</b><p class="hint">Pick a collection and flavor. You can also order straight from the <a class="lime" href="../premades/">premade vault</a>.</p>
+        <div class="row c3">
+          <div><label class="lab" for="pmSet">Collection</label><select class="f" id="pmSet" name="premade_collection"><option value="">Choose…</option></select></div>
+          <div><label class="lab" for="pmFlavor">Flavor / design</label><select class="f" id="pmFlavor" name="premade_flavor"><option value="">Choose a collection first</option></select></div>
+          <div><label class="lab" for="pmPacks">Packs of 128</label><input class="f" id="pmPacks" name="premade_packs" type="number" min="1" value="1" inputmode="numeric"></div>
+        </div>
+      </div>
+
+      <div class="svc-panel" data-panel="design">
+        <b>🎨 Custom design</b><p class="hint">From $20 per bag design, with free mockups and a free all-in-one menu.</p>
+        <span class="lab">What should we design?</span>
+        <div class="chips sm" data-multi="design_items">
+          <button type="button" class="chip" data-v="Mylar bag">Mylar bag</button><button type="button" class="chip" data-v="Jar / label">Jar / label</button>
+          <button type="button" class="chip" data-v="Soda can">Soda can</button><button type="button" class="chip" data-v="Mascot">Mascot</button>
+          <button type="button" class="chip" data-v="Logo / brand kit">Logo / brand kit</button><button type="button" class="chip" data-v="Menu / mockups">Menu / mockups</button>
+        </div>
+        <div class="row c2">
+          <div><label class="lab" for="dCount">Number of designs / flavors</label><input class="f" id="dCount" name="design_count" placeholder="e.g. 4 flavors"></div>
+          <div><label class="lab" for="dStyle">Style references</label><input class="f" id="dStyle" name="design_style" placeholder="e.g. cartoon, retro, cereal-box vibe"></div>
+        </div>
+      </div>
+
+      <div class="svc-panel" data-panel="printing">
+        <b>🖨️ Custom printing</b><p class="hint">128 double-sided bags, $199 shipped in 3–5 business days. Holo finish is available on bags only.</p>
+        <span class="lab">What should we print?</span>
+        <div class="chips sm" data-multi="print_items">
+          <button type="button" class="chip" data-v="Mylar bags">Mylar bags</button><button type="button" class="chip" data-v="Holographic bags">Holographic bags</button>
+          <button type="button" class="chip" data-v="Stickers / labels">Stickers / labels</button><button type="button" class="chip" data-v="Jar labels">Jar labels</button>
+        </div>
+        <div class="row c3">
+          <div><label class="lab" for="pSize">Sizes</label><input class="f" id="pSize" name="print_sizes" placeholder="e.g. 3.5g / 7g / 28g"></div>
+          <div><label class="lab" for="pQty">Quantities</label><input class="f" id="pQty" name="print_quantities" placeholder="e.g. 2 packs (256 bags)"></div>
+          <div><label class="lab" for="pVar">Number of variants</label><input class="f" id="pVar" name="print_variants" placeholder="e.g. 4 designs"></div>
+        </div>
+        <span class="lab">Artwork</span>
+        <div class="chips sm" data-single="print_art">
+          <button type="button" class="chip" data-v="I have print-ready art">I have print-ready art</button>
+          <button type="button" class="chip" data-v="Use a premade">Use a premade</button>
+          <button type="button" class="chip" data-v="Design it for me">Design it for me</button>
+        </div>
+      </div>
+
+      <div class="svc-panel" data-panel="tshirts">
+        <b>👕 T-shirts &amp; merch</b><p class="hint">Tell us the garments, print spots and size breakdown.</p>
+        <span class="lab">Garments</span>
+        <div class="chips sm" data-multi="garments">
+          <button type="button" class="chip" data-v="T-shirts">T-shirts</button><button type="button" class="chip" data-v="Hoodies">Hoodies</button>
+          <button type="button" class="chip" data-v="Long sleeves">Long sleeves</button><button type="button" class="chip" data-v="Hats">Hats</button><button type="button" class="chip" data-v="Totes">Totes</button>
+        </div>
+        <span class="lab">Print spots</span>
+        <div class="chips sm" data-multi="print_spots">
+          <button type="button" class="chip" data-v="Front">Front</button><button type="button" class="chip" data-v="Back">Back</button>
+          <button type="button" class="chip" data-v="Sleeve">Sleeve</button><button type="button" class="chip" data-v="Neck label">Neck label</button>
+        </div>
+        <div class="row c3">
+          <div><label class="lab" for="tMethod">Print method</label><select class="f" id="tMethod" name="tshirt_method"><option>Not sure, recommend one</option><option>DTF</option><option>Screen printing</option></select></div>
+          <div><label class="lab" for="tQty">Total quantity</label><input class="f" id="tQty" name="tshirt_qty" placeholder="e.g. 50" inputmode="numeric"></div>
+          <div><label class="lab" for="tColor">Garment colors</label><input class="f" id="tColor" name="tshirt_colors" placeholder="e.g. black, white"></div>
+        </div>
+        <label class="lab" for="tSizes">Size breakdown</label><input class="f" id="tSizes" name="tshirt_sizes" placeholder="e.g. S 5 · M 15 · L 15 · XL 10 · 2XL 5">
+      </div>
+
+      <div class="svc-panel" data-panel="animation">
+        <b>🎬 Animation</b><p class="hint">3D mascot reels, product promos, logo animations and ad packs.</p>
+        <span class="lab">Video type</span>
+        <div class="chips sm" data-multi="video_types">
+          <button type="button" class="chip" data-v="3D mascot reel">3D mascot reel</button><button type="button" class="chip" data-v="Product promo">Product promo</button>
+          <button type="button" class="chip" data-v="Logo animation">Logo animation</button><button type="button" class="chip" data-v="Social ad pack">Social ad pack</button>
+        </div>
+        <div class="row c3">
+          <div><label class="lab" for="aLen">Length</label><select class="f" id="aLen" name="video_length"><option>Not sure</option><option>Up to 15s</option><option>15–30s</option><option>30–60s</option><option>60s+</option></select></div>
+          <div><label class="lab" for="aNum">Number of videos</label><input class="f" id="aNum" name="video_count" placeholder="e.g. 3" inputmode="numeric"></div>
+          <div><label class="lab" for="aPlat">Platforms</label><input class="f" id="aPlat" name="video_platforms" placeholder="Instagram, TikTok…"></div>
+        </div>
+        <label class="lab" for="aChar">Characters / mascot</label><input class="f" id="aChar" name="video_characters" placeholder="Do you have a mascot? Describe it or upload it below">
+      </div>
+
+      <label class="lab" for="desc" style="margin-top:20px">Detailed project description <em>*</em></label>
+      <textarea class="f" id="desc" name="description" maxlength="4000" placeholder="What are we making? Product type, flavors, style references, finishes (gloss / matte / holographic), compliance symbols, deadlines to be aware of…"></textarea>
+      <div class="count"><span id="dc">0</span> / 4000</div>
+      <div class="row c2">
+        <div><label class="lab" for="deadline">Needed by <small>(optional)</small></label><input class="f" id="deadline" name="deadline" type="date"></div>
+        <div><label class="lab" for="budget">Budget <small>(optional)</small></label>
+          <select class="f" id="budget" name="budget"><option value="">Choose a range…</option><option>Under $200</option><option>$200 – $500</option><option>$500 – $1,000</option><option>$1,000 – $2,500</option><option>$2,500+</option><option>Not sure yet</option></select></div>
+      </div>
+    </div>
+
+    <!-- 02 FILES -->
+    <div class="blk" id="b2">
+      <h2>[ 02 ] Files &amp; artwork <span class="ok">✓ added</span></h2>
+      <label class="drop" id="drop">
+        <input type="file" id="files" multiple accept="image/*,.pdf,.ai,.eps,.svg,.psd,.zip">
+        <div class="ico">⬆</div>
+        <div><b>Upload logo, QR, artwork or references</b><small>PNG, JPG, SVG, PDF, AI, PSD, ZIP · up to 10 files, 15MB each</small></div>
+      </label>
+      <div class="files" id="fileList"></div>
+      <label class="lab" for="qr">QR code link <small>(optional, we'll make the QR)</small></label>
+      <input class="f" id="qr" name="qr_link" type="url" inputmode="url" placeholder="https://your-link.com">
+    </div>
+
+    <!-- 03 DETAILS -->
+    <div class="blk" id="b3">
+      <h2>[ 03 ] Your details <span class="ok">✓ done</span></h2>
+      <div class="row c2">
+        <div><label class="lab" for="name">Name / nickname <em>*</em></label><input class="f" id="name" name="name" autocomplete="name"></div>
+        <div><label class="lab" for="brand">Brand name <small>(optional)</small></label><input class="f" id="brand" name="brand" autocomplete="organization"></div>
+        <div><label class="lab" for="email">Email <em>*</em></label><input class="f" id="email" name="email" type="email" inputmode="email" autocomplete="email"></div>
+        <div><label class="lab" for="phone">Phone / WhatsApp <small>(optional)</small></label><input class="f" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+        <div><label class="lab" for="ig">Instagram <small>(optional)</small></label><input class="f" id="ig" name="instagram" placeholder="@yourbrand"></div>
+        <div><label class="lab" for="pref">Best way to reply</label><select class="f" id="pref" name="reply_via"><option>Email</option><option>Instagram DM</option><option>WhatsApp</option></select></div>
+      </div>
+    </div>
+
+    <!-- 04 DELIVERY -->
+    <div class="blk" id="b4">
+      <h2>[ 04 ] Delivery <span class="ok">✓ done</span></h2>
+      <label class="lab" for="a1">Street address <small>(optional)</small></label>
+      <input class="f" id="a1" name="address1" placeholder="House / unit number and street" autocomplete="address-line1">
+      <label class="lab" for="a2">Address line 2 <small>(optional)</small></label>
+      <input class="f" id="a2" name="address2" placeholder="Building, floor, company…" autocomplete="address-line2">
+      <div class="row c3">
+        <div><label class="lab" for="city">City / town</label><input class="f" id="city" name="city" autocomplete="address-level2"></div>
+        <div><label class="lab" for="state">State / region</label><input class="f" id="state" name="state" autocomplete="address-level1"></div>
+        <div><label class="lab" for="zip">Postcode / ZIP</label><input class="f" id="zip" name="zip" autocomplete="postal-code"></div>
+      </div>
+      <label class="lab" for="country">Country</label>
+      <select class="f" id="country" name="country" autocomplete="country-name"></select>
+    </div>
+
+    <div class="submit">
+      <button class="btn" type="submit" id="send">Request quote <span class="arr">↗</span></button>
+      <span class="mute" style="font-size:13px">Takes about a minute. No payment needed.</span>
+    </div>
+    <div class="err" id="err"></div>
+    <p class="fine">Quotes go straight to the Mylar Monkey team, and we reply using the contact details you give. We only use your details to respond to your request.</p>
+  </form>
+
+  <!-- success view -->
+  <div class="blk doneview" id="done">
+    <h2>[ ✓ ] Request ready</h2>
+    <h3 class="h2" style="font-size:clamp(26px,5vw,38px)">Thanks, <span class="lime" id="dName">friend</span>!</h3>
+    <p class="lead" id="dMsg" style="margin-top:10px"></p>
+    <p class="ref" id="dRef"></p>
+    <pre id="dText"></pre>
+    <div class="btns" id="dBtns"></div>
+  </div>
+
+  <aside class="sum" id="sum">
+    <div class="card">
+      <h3>Your request</h3>
+      <div class="meter"><i id="meter"></i></div>
+      <div class="pct" id="pct">0% complete</div>
+      <ul id="checks">
+        <li data-k="b1"><i>1</i><a href="#b1"><b>Project</b><div class="picked" id="picked"><span style="background:none;color:var(--mute);padding:0">Pick a service</span></div></a></li>
+        <li data-k="b2"><i>2</i><a href="#b2"><b>Files</b> <span class="mute">· optional</span></a></li>
+        <li data-k="b3"><i>3</i><a href="#b3"><b>Your details</b></a></li>
+        <li data-k="b4"><i>4</i><a href="#b4"><b>Delivery</b> <span class="mute">· optional</span></a></li>
+      </ul>
+      <button class="btn" style="width:100%" form="qf" type="submit">Request quote <span class="arr">↗</span></button>
+      <p class="help">Rather chat? <a href="https://ig.me/m/mylar.monkey" target="_blank" rel="noopener">DM @mylar.monkey</a></p>
+    </div>
+  </aside>
+</div>
+
+<div class="mbar" id="mbar"><div class="meter"><i id="meter2"></i></div><small id="pct2">0%</small><button class="btn sm" form="qf" type="submit">Request quote ↗</button></div>
+
+<script src="../premades/collections.js"></script>
+<script src="../assets/js/site.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const LABEL = {premades: "Premade Bags", design: "Custom Design", printing: "Custom Printing", tshirts: "T-Shirts & Merch", animation: "Animation"};
+  const svcs = new Set();
+  const val = id => ($("#" + id).value || "").trim();
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  const files = [];
+
+  /* ---- countries (US first) ---- */
+  const COUNTRIES = ["United States","Canada","United Kingdom","Australia","Sri Lanka","Germany","France","Netherlands","Spain","Italy","Ireland","New Zealand","Mexico","Brazil","Jamaica","Trinidad and Tobago","South Africa","Nigeria","Ghana","Kenya","United Arab Emirates","India","Singapore","Malaysia","Thailand","Japan","South Korea","Philippines","Sweden","Norway","Denmark","Finland","Switzerland","Austria","Belgium","Portugal","Poland","Czech Republic","Israel","Other"];
+  $("#country").innerHTML = '<option value="">Select country…</option>' + COUNTRIES.map(c => `<option>${c}</option>`).join("");
+
+  /* ---- service chips + panels ---- */
+  function setSvc(id, on) {
+    if (!LABEL[id]) return;
+    on ? svcs.add(id) : svcs.delete(id);
+    $(`[data-svc="${id}"]`).classList.toggle("on", on);
+    $(`[data-panel="${id}"]`).classList.toggle("show", on);
+    $("#svcChips").classList.remove("bad");
+    update();
+  }
+  $("#svcChips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) setSvc(c.dataset.svc, !svcs.has(c.dataset.svc)); });
+
+  // small multi / single chips
+  $$("[data-multi],[data-single]").forEach(g => g.addEventListener("click", e => {
+    const c = e.target.closest(".chip"); if (!c) return;
+    if (g.dataset.single) g.querySelectorAll(".chip").forEach(x => x !== c && x.classList.remove("on"));
+    c.classList.toggle("on"); update();
+  }));
+  const groupVal = g => [...g.querySelectorAll(".chip.on")].map(c => c.dataset.v).join(", ");
+
+  /* ---- premade selects from collections.js ---- */
+  const sets = (typeof COLLECTIONS !== "undefined" ? COLLECTIONS : []).filter(c => c.items && c.items.length);
+  $("#pmSet").innerHTML += sets.map(c => `<option value="${c.id}">${c.name} (${c.price ? "$" + c.price : "$199"})</option>`).join("");
+  $("#pmSet").addEventListener("change", e => {
+    const c = sets.find(x => x.id === e.target.value);
+    $("#pmFlavor").innerHTML = c ? '<option value="">Choose a flavor…</option>' + c.items.map((it, i) => `<option>${it.name} (MM-${c.prefix}-${String(i + 1).padStart(2, "0")})</option>`).join("")
+      : '<option value="">Choose a collection first</option>';
+  });
+
+  /* ---- prefill from link: ?service=design,printing&item=bags ---- */
+  const qs = new URLSearchParams(location.search);
+  (qs.get("service") || "").split(",").forEach(s => s && setSvc(s.trim(), true));
+  const item = qs.get("item");
+  if (item) {
+    const map = {bags: "Mylar bags", holo: "Holographic bags", labels: "Stickers / labels", jars: "Jar labels", dtf: "T-shirts", screen: "T-shirts", merch: "Hoodies",
+      mascot: "3D mascot reel", promo: "Product promo", logo: "Logo animation", ads: "Social ad pack", cans: "Soda can", mascots: "Mascot", brand: "Logo / brand kit", mockups: "Menu / mockups"};
+    const designMap = {bags: "Mylar bag", jars: "Jar / label"};
+    const want = (svcs.has("design") && designMap[item]) || map[item];
+    $$(".svc-panel.show .chip").forEach(c => { if (c.dataset.v === want) c.classList.add("on"); });
+    if (item === "dtf") $("#tMethod").value = "DTF"; if (item === "screen") $("#tMethod").value = "Screen printing";
+  }
+
+  /* ---- description counter ---- */
+  $("#desc").addEventListener("input", e => { $("#dc").textContent = e.target.value.length; });
+
+  /* ---- uploads ---- */
+  const drop = $("#drop");
+  ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove("drag")));
+  drop.addEventListener("drop", e => { e.preventDefault(); addFiles(e.dataTransfer.files); });
+  $("#files").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+  function addFiles(list) {
+    for (const f of list) {
+      if (files.length >= 10) { toast("Max 10 files"); break; }
+      if (f.size > 15 * 1024 * 1024) { toast(`${f.name} is over 15MB`); continue; }
+      files.push(f);
+    }
+    renderFiles(); update();
+  }
+  function renderFiles() {
+    $("#fileList").innerHTML = files.map((f, i) => {
+      const img = f.type.startsWith("image/") ? `style="background-image:url('${URL.createObjectURL(f)}')"` : "";
+      return `<div class="file"><div class="th" ${img}>${img ? "" : (f.name.split(".").pop() || "").toUpperCase()}</div><span class="nm">${escS(f.name)}</span><small>${(f.size / 1048576).toFixed(1)}MB</small><button type="button" data-i="${i}" aria-label="Remove">×</button></div>`;
+    }).join("");
+  }
+  $("#fileList").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { files.splice(+b.dataset.i, 1); renderFiles(); update(); } });
+
+  /* ---- progress ---- */
+  function update() {
+    const s1 = svcs.size > 0 && val("desc").length > 0;
+    const s2 = files.length > 0 || val("qr").length > 0;
+    const s3 = val("name") && emailOk(val("email"));
+    const s4 = val("a1") && val("city") && val("country");
+    [["b1", s1], ["b2", s2], ["b3", s3], ["b4", s4]].forEach(([id, ok]) => {
+      $("#" + id).classList.toggle("done", !!ok);
+      document.querySelector(`#checks [data-k="${id}"]`).classList.toggle("ok", !!ok);
+    });
+    // required parts weigh more
+    const pct = Math.round(((svcs.size ? 25 : 0) + (val("desc") ? 25 : 0) + (s3 ? 30 : 0) + (s2 ? 10 : 0) + (s4 ? 10 : 0)));
+    $("#meter").style.width = $("#meter2").style.width = pct + "%";
+    $("#pct").textContent = pct + "% complete"; $("#pct2").textContent = pct + "%";
+    $("#picked").innerHTML = svcs.size ? [...svcs].map(s => `<span>${LABEL[s]}</span>`).join("") : '<span style="background:none;color:var(--mute);padding:0">Pick a service</span>';
+  }
+  $("#qf").addEventListener("input", e => { e.target.classList && e.target.classList.remove("bad"); update(); });
+  $("#qf").addEventListener("change", update);
+
+  /* ---- build the request ---- */
+  function collect() {
+    const d = {services: [...svcs].map(s => LABEL[s]).join(", ")};
+    if (svcs.has("premades")) {
+      const c = sets.find(x => x.id === val("pmSet"));
+      d.premade = [c ? c.name : "", val("pmFlavor"), val("pmPacks") + " pack(s) of 128"].filter(Boolean).join(" · ");
+    }
+    if (svcs.has("design")) d.design = [groupVal($('[data-multi="design_items"]')), val("dCount"), val("dStyle")].filter(Boolean).join(" · ");
+    if (svcs.has("printing")) d.printing = [groupVal($('[data-multi="print_items"]')), val("pSize") && "sizes: " + val("pSize"), val("pQty") && "qty: " + val("pQty"),
+      val("pVar") && "variants: " + val("pVar"), groupVal($('[data-single="print_art"]'))].filter(Boolean).join(" · ");
+    if (svcs.has("tshirts")) d.apparel = [groupVal($('[data-multi="garments"]')), groupVal($('[data-multi="print_spots"]')) && "spots: " + groupVal($('[data-multi="print_spots"]')),
+      val("tMethod"), val("tQty") && "qty: " + val("tQty"), val("tColor") && "colors: " + val("tColor"), val("tSizes") && "sizes: " + val("tSizes")].filter(Boolean).join(" · ");
+    if (svcs.has("animation")) d.animation = [groupVal($('[data-multi="video_types"]')), val("aLen"), val("aNum") && val("aNum") + " video(s)", val("aPlat"), val("aChar")].filter(Boolean).join(" · ");
+    Object.assign(d, {description: val("desc"), deadline: val("deadline"), budget: val("budget"), qr_link: val("qr"),
+      files: files.map(f => f.name).join(", "), name: val("name"), brand: val("brand"), email: val("email"), phone: val("phone"),
+      instagram: val("ig"), reply_via: val("pref"),
+      address: [val("a1"), val("a2"), val("city"), val("state"), val("zip"), val("country")].filter(Boolean).join(", ")});
+    return d;
+  }
+  const NICE = {services: "Services", premade: "Premade", design: "Design", printing: "Printing", apparel: "Apparel", animation: "Animation", description: "Description",
+    deadline: "Needed by", budget: "Budget", qr_link: "QR link", files: "Files", name: "Name", brand: "Brand", email: "Email", phone: "Phone/WhatsApp",
+    instagram: "Instagram", reply_via: "Reply via", address: "Delivery"};
+  const asText = (d, ref) => `MYLAR MONKEY QUOTE REQUEST ${ref}\n` + Object.entries(d).filter(([, v]) => v).map(([k, v]) => `${NICE[k] || k}: ${v}`).join("\n");
+
+  /* ---- submit ---- */
+  $("#qf").addEventListener("submit", async e => {
+    e.preventDefault();
+    const errs = [];
+    if (!svcs.size) { errs.push("pick at least one service"); $("#svcChips").classList.add("bad"); }
+    if (!val("desc")) { errs.push("describe your project"); $("#desc").classList.add("bad"); }
+    if (!val("name")) { errs.push("add your name"); $("#name").classList.add("bad"); }
+    if (!emailOk(val("email"))) { errs.push("add a valid email"); $("#email").classList.add("bad"); }
+    if (errs.length) {
+      $("#err").textContent = "⚠ Please " + errs.join(", ") + ".";
+      $("#err").style.display = "block";
+      document.querySelector(".bad").scrollIntoView({behavior: "smooth", block: "center"});
+      return;
+    }
+    $("#err").style.display = "none";
+    const ref = "Q-" + Date.now().toString(36).slice(-5).toUpperCase();
+    const d = collect();
+    const btn = $("#send"); btn.disabled = true; btn.textContent = "Sending…";
+    let sent = false;
+    if (SITE.FORM_ENDPOINT) {
+      try {
+        const fd = new FormData();
+        fd.append("type", "quote"); fd.append("reference", ref);
+        Object.entries(d).forEach(([k, v]) => fd.append(k, v));
+        fd.append("_replyto", d.email); fd.append("_subject", `Quote request ${ref}: ${d.services}`);
+        files.forEach((f, i) => fd.append("file" + (i + 1), f));
+        const r = await fetch(SITE.FORM_ENDPOINT, {method: "POST", body: fd, headers: {Accept: "application/json"}});
+        sent = r.ok;
+      } catch (_) {}
+    }
+    btn.disabled = false; btn.innerHTML = 'Request quote <span class="arr">↗</span>';
+    showDone(d, ref, sent);
+  });
+
+  function showDone(d, ref, sent) {
+    const text = asText(d, ref);
+    $("#qf").style.display = "none"; $("#mbar").style.display = "none"; $("#sum").style.display = "none";
+    const dn = $("#done"); dn.classList.add("show");
+    $("#dName").textContent = d.name.split(" ")[0];
+    $("#dRef").textContent = "Reference " + ref;
+    $("#dText").textContent = text;
+    $("#dMsg").textContent = sent
+      ? `Your request${files.length ? " and files are" : " is"} with the team. We'll reply by ${d.reply_via.toLowerCase()} soon.`
+      : "Last step: send this to us so we can price it up. Email it, or paste it in our Instagram DM" + (files.length ? ", and attach your files there too." : ".");
+    const b = $("#dBtns"); b.innerHTML = "";
+    const add = (label, cls, fn) => { const x = document.createElement("button"); x.className = "btn " + cls; x.innerHTML = label; x.onclick = fn; b.appendChild(x); };
+    if (!sent) {
+      add("Email it to us →", "", () => { location.href = `mailto:${SITE.EMAIL}?subject=${encodeURIComponent("Quote request " + ref)}&body=${encodeURIComponent(text)}`; });
+      add("Copy &amp; DM on Instagram", "ghost", async () => {
+        try { await navigator.clipboard.writeText(text); toast("Copied. Paste it in the DM ✓"); } catch (_) { toast("Copy the text above into the DM"); }
+        setTimeout(() => window.open(SITE.DM_URL, "_blank"), 600);
+      });
+    }
+    add("Back to home", "ghost", () => location.href = "../");
+    dn.scrollIntoView({behavior: "smooth", block: "start"});
+  }
+  update();
+})();
+</script>
+</body>
+</html>
