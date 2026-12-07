@@ -42,6 +42,19 @@ export const COLLECTIONS: Collection[] = [
     { img: "xmas-10.jpg", name: "Holiday Mint Candies" },
   ]},
 
+  { id: "christmas-premades-2", name: "Christmas Premades 2", cat: "christmas", prefix: "XM2", price: 179, isNew: true, items: [
+    { img: "xmas2-01.jpg", name: "Frosty Penguins" },
+    { img: "xmas2-02.jpg", name: "Twizzlers Canes" },
+    { img: "xmas2-03.jpg", name: "Cotton Candy Canes" },
+    { img: "xmas2-04.jpg", name: "Cakesters Sugar Cookie" },
+    { img: "xmas2-05.jpg", name: "Laffy Taffy Canes" },
+    { img: "xmas2-06.jpg", name: "Hot Cocoa" },
+    { img: "xmas2-07.jpg", name: "Bubble Tape" },
+    { img: "xmas2-08.jpg", name: "Snowballs" },
+    { img: "xmas2-09.jpg", name: "Snickerdoodle Milk" },
+    { img: "xmas2-10.jpg", name: "Snickers Pie" },
+  ]},
+
   { id: "donut-shop", name: "Donut Shop", cat: "donuts", prefix: "DNT", items: [
     { img: "donut-01.jpg", name: "Blue Raspberry Kreme" },
     { img: "donut-02.jpg", name: "Mango Tango Kreme" },
