@@ -1,8 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Served from https://tishara.github.io/Mylar-Monkey/ (case-sensitive)
+// Served from https://mylarmonkey.com/ (custom domain via public/CNAME)
 export default defineConfig({
-  base: "/Mylar-Monkey/",
+  base: "/",
   plugins: [react()],
 });
