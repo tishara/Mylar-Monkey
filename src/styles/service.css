@@ -1,0 +1,18 @@
+/* Service pages template */
+.svc-page .phero{background:radial-gradient(90% 80% at 85% 10%,rgba(215,255,26,.13),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(25,200,190,.10),transparent 60%)}
+.svc-page .phero .art{position:relative;width:100%;max-width:var(--art-max);justify-self:center}
+.svc-page .phero .art .ph{aspect-ratio:var(--ratio);min-height:0;border-radius:24px}
+.svc-page .phero .art .sticker{position:absolute;left:-6px;bottom:-14px;z-index:2}
+.svc-page .offer{scroll-margin-top:calc(var(--hdr,64px) + 20px)}
+.svc-page .offer .ph{aspect-ratio:16/10;min-height:0;margin:-20px -20px 16px;border-radius:0;border:0;border-bottom:1px dashed rgba(215,255,26,.3)}
+.svc-page .offer:target{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
+.svc-page .specs{width:100%;border-collapse:collapse;font-size:14px}
+.svc-page .specs th,.svc-page .specs td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line2);vertical-align:top}
+.svc-page .specs th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);width:38%;font-weight:700}
+.svc-page .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){
+.svc-page .gal{grid-template-columns:repeat(4,1fr)}
+}
+.svc-page .gal .ph{aspect-ratio:var(--gal-ratio);min-height:0}
+.svc-page .gal .wide{grid-column:span 2;aspect-ratio:16/9}
+.svc-page .note{font-size:12px;color:var(--mute);margin-top:14px}

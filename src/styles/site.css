@@ -1,8 +1,6 @@
 /* =====================================================================
-   MYLAR MONKEY: shared site styles
-   Colors, fonts and components used by every page.
+   MYLAR MONKEY: shared site styles (fonts load in index.html)
    ===================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Audiowide&family=Poppins:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
 
 :root{
   --bg:#041516; --bg2:#06201f; --panel:#0a2b2b; --panel2:#0d3534; --line:rgba(215,255,26,.14); --line2:rgba(255,255,255,.08);
