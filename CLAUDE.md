@@ -21,6 +21,7 @@ src/
   components/           Header (mega menu + mobile drawer), Footer, Layout, OrderSheet, Ph (placeholder), Toast, Title, Icons
   lib/                  format helpers, order ticket canvas, useMeta
   styles/site.css       shared design system; page css files are scoped (.home-page, .vault-page, .svc-page, .quote-page)
+scripts/crop-poster.py   cuts designs out of a 1080×1920 promo poster into public/premades/designs/
 scripts/pages-routes.mjs  writes dist/<route>/index.html + 404.html (GitHub Pages has no SPA fallback)
 ```
 Routes: `/`, `/premades`, `/custom-designs`, `/custom-printing`, `/t-shirts`, `/animation`, `/quote`.
