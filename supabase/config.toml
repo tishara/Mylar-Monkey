@@ -1,0 +1,7 @@
+# Both functions are called without a Supabase login:
+# create-checkout by the public site, stripe-webhook by Stripe (it checks Stripe's signature instead).
+[functions.create-checkout]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false

@@ -92,6 +92,21 @@ export function OrderSheet({ c, startFlavor, onClose }: Props) {
       qrLink: qrLink.trim(), name: name.trim(), contact: contact.trim(), email: email.trim(), notes: notes.trim(),
     };
     setSending(true);
+    if (SITE.ORDER_API) {
+      // Pay online: the backend saves the order + files and sends us to Stripe Checkout.
+      try {
+        const fd = new FormData();
+        Object.entries({ collection_id: c.id, flavor: String(sel[0]), packs: String(packs), name: o.name, contact: o.contact,
+          email: o.email, notes: o.notes, qr_link: o.qrLink }).forEach(([k, v]) => fd.append(k, v));
+        fd.append("logo", logo!); if (qr) fd.append("qr", qr);
+        const r = await fetch(SITE.ORDER_API, { method: "POST", body: fd });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.url) { location.href = j.url; return; }
+        setErr("⚠ " + (j.error || "Couldn't start checkout. Please try again."));
+      } catch { setErr("⚠ Couldn't reach checkout. Check your connection and try again."); }
+      setSending(false);
+      return;
+    }
     let sent = false;
     if (SITE.FORM_ENDPOINT) {
       try {
@@ -218,7 +233,7 @@ export function OrderSheet({ c, startFlavor, onClose }: Props) {
           {err && <div className="err" style={{ display: "block" }}>{err}</div>}
           <div className="pf">
             <div className="tot"><span>{money(packs * price)}</span><small>{packs * SITE.BAGS_PER_PACK} bags · shipped</small></div>
-            <button className="go" disabled={sending} onClick={place}>{sending ? "SENDING…" : "PLACE ORDER →"}</button>
+            <button className="go" disabled={sending} onClick={place}>{SITE.ORDER_API ? (sending ? "OPENING CHECKOUT…" : `PAY ${money(packs * price)} →`) : (sending ? "SENDING…" : "PLACE ORDER →")}</button>
           </div>
         </>}
       </div>

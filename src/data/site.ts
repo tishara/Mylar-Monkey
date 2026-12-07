@@ -9,6 +9,10 @@ export const SITE = {
   // Paste a Formspree / Getform / Basin URL (file uploads on) to receive quotes,
   // premade orders and sign-ups by email. Leave "" to send people to your DM / email.
   FORM_ENDPOINT: "",
+  // Online card payments for premades (Stripe Checkout via Supabase). Paste the
+  // create-checkout function URL, e.g. https://<project>.supabase.co/functions/v1/create-checkout
+  // Leave "" to keep the order-ticket + DM flow.
+  ORDER_API: "",
   DEFAULT_PRICE: 199,
   BAGS_PER_PACK: 128,
   PROMO: { text: "🎄 Christmas premades: 128 bags, $179 shipped", link: "/premades#c=christmas-premades", cta: "Shop now" },

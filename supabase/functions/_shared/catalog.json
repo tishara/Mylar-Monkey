@@ -1,0 +1,88 @@
+{
+  "defaultPrice": 199,
+  "bagsPerPack": 128,
+  "collections": {
+    "christmas-premades": {
+      "name": "Christmas Premades",
+      "prefix": "XMS",
+      "price": 179,
+      "flavors": [
+        "Christmas Crunch",
+        "Gingerbread Cookies",
+        "Christmas Sweater Crunch",
+        "Santa's Sleigh Crunch",
+        "Gift Box Crunch",
+        "Hot Chocolate Candies",
+        "Holiday Frosting Crunch",
+        "White Chocolate Peppermint",
+        "Holly Jolly Rice Treats",
+        "Holiday Mint Candies"
+      ]
+    },
+    "donut-shop": {
+      "name": "Donut Shop",
+      "prefix": "DNT",
+      "price": 199,
+      "flavors": [
+        "Blue Raspberry Kreme",
+        "Mango Tango Kreme",
+        "Peanut Butter Cup Kreme",
+        "Matcha Vanilla Kreme",
+        "Blueberry Cheesecake Kreme",
+        "Cookies & Cream Kreme",
+        "Strawberry Sprinkle Kreme",
+        "Chocolate Fudge Kreme",
+        "Salted Caramel Kreme",
+        "S'mores Kreme"
+      ]
+    },
+    "candy-store": {
+      "name": "Candy Store",
+      "prefix": "CND",
+      "price": 199,
+      "flavors": [
+        "Banana Taffy",
+        "Blue Raspberry Punch",
+        "Blueberry Bits",
+        "Chocolate Candy Cookies",
+        "Kiwi Strawberry",
+        "Fruity Loops",
+        "Grape Gummies",
+        "Watermelon Bubble Gum",
+        "Tropical Mango"
+      ]
+    },
+    "cereal-box": {
+      "name": "Cereal Box",
+      "prefix": "CRL",
+      "price": 199,
+      "flavors": [
+        "Fruity Pebbles",
+        "Mystery Crunch",
+        "Froot Loops",
+        "Cinnamon Toast",
+        "Crunch Berries",
+        "Golden Grahams",
+        "Frosted Flakes",
+        "Fruity Rabbit",
+        "Cookie Crisp",
+        "Honey Smacks"
+      ]
+    },
+    "ice-cream-pints": {
+      "name": "Ice Cream Pints",
+      "prefix": "ICE",
+      "price": 199,
+      "flavors": [
+        "Milk & Cookies",
+        "Banana Fudge Chunk",
+        "Caramel Cone Dream",
+        "Marshmallow Fudge Fish",
+        "Strawberry Cheesecake",
+        "Chocolate Fudge Brownie",
+        "Cherry Chocolate Chunk",
+        "Choc Chip Cookie Dough"
+      ]
+    }
+  }
+}
