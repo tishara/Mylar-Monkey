@@ -9,7 +9,7 @@ import "../styles/quote.css";
 
 type Svc = "premades" | "design" | "printing" | "tshirts" | "animation";
 const SERVICES: { id: Svc; icon: string; label: string; sub: string }[] = [
-  { id: "premades", icon: "🛍️", label: "Premade Bags", sub: "from $179" },
+  { id: "premades", icon: "🛍️", label: "Premade Bags", sub: "$199 shipped" },
   { id: "design", icon: "🎨", label: "Custom Design", sub: "from $20" },
   { id: "printing", icon: "🖨️", label: "Custom Printing", sub: "$199 / 128" },
   { id: "tshirts", icon: "👕", label: "T-Shirts & Merch", sub: "quote" },

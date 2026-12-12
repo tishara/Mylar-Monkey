@@ -11,7 +11,7 @@ export const SITE = {
   FORM_ENDPOINT: "",
   DEFAULT_PRICE: 199,
   BAGS_PER_PACK: 128,
-  PROMO: { text: "🎄 Christmas premades: 128 bags, $179 shipped", link: "/premades#c=christmas-premades", cta: "Shop now" },
+  PROMO: { text: "🎄 Christmas premades: 128 bags, $199 shipped", link: "/premades#c=christmas-premades", cta: "Shop now" },
 };
 
 export type NavItem = { t: string; s?: string; href: string; img?: string; tag?: string };
@@ -20,9 +20,9 @@ export type NavGroup = { id: string; label: string; href: string; all: string; b
 // img = file name in public/premades/designs (leave out for a placeholder tile)
 export const NAV: NavGroup[] = [
   { id: "premades", label: "Premades", href: "/premades", all: "Browse all premades",
-    blurb: "Ready-to-print designs. Add your logo + QR. 128 bags from $179 shipped.",
+    blurb: "Ready-to-print designs. Add your logo + QR. 128 bags $199 shipped.",
     items: [
-      { t: "Christmas Premades", s: "Holiday drops · $179", href: "/premades#c=christmas-premades", img: "xmas-01.jpg", tag: "NEW" },
+      { t: "Christmas Premades", s: "Holiday drops · $199", href: "/premades#c=christmas-premades", img: "xmas-01.jpg", tag: "NEW" },
       { t: "Donut Shop", s: "10 flavors", href: "/premades#c=donut-shop", img: "donut-01.jpg" },
       { t: "Candy Store", s: "9 flavors", href: "/premades#c=candy-store", img: "candy-02.jpg" },
       { t: "Cereal Box", s: "10 flavors", href: "/premades#c=cereal-box", img: "cereal-03.jpg" },

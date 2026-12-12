@@ -104,7 +104,7 @@ export function Home() {
           </div>
           <div className="grid g5">
             <Link className="card svc rv" to="/premades"><div className="im"><img src={designImg("xmas-02.jpg")} alt="Premade design example" loading="lazy" /></div>
-              <div className="tx"><span className="pill">From $179</span><h3 style={{ marginTop: 10 }}>Premade Designs</h3><p>Pick a ready design, add your logo + QR, we print it.</p><span className="more">Browse vault →</span></div></Link>
+              <div className="tx"><span className="pill">$199 shipped</span><h3 style={{ marginTop: 10 }}>Premade Designs</h3><p>Pick a ready design, add your logo + QR, we print it.</p><span className="more">Browse vault →</span></div></Link>
             <Link className="card svc rv" to="/custom-designs"><Ph className="im" label="Custom design · 1200×900" />
               <div className="tx"><span className="pill">From $20</span><h3 style={{ marginTop: 10 }}>Custom Designs</h3><p>Bags, jars, cans, mascots. Free mockups + menu.</p><span className="more">See design →</span></div></Link>
             <Link className="card svc rv" to="/custom-printing"><Ph className="im" label="Printing photo · 1200×900" />

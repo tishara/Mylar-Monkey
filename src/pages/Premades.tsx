@@ -134,6 +134,7 @@ export function Premades() {
   const closeSet = useCallback(() => { setFlavorPick(null); setHash({ c: null }); }, [setHash]);
 
   const xmasSets = COLLECTIONS.filter(c => c.cat === "christmas");
+  const xmasPrices = new Set(xmasSets.map(priceOf));
   const xmasItems = xmasSets.flatMap(c => c.items.map((it, k) => ({ c, k, it })));
   const showX = !terms.length && (cat === "all" || cat === "christmas");
   const catName = cat === "all" ? "All collections" : catLabel(cat);
@@ -142,7 +143,7 @@ export function Premades() {
   return (
     <div className="vault-page">
       <div className="hazard" />
-      <div className="ticker"><span>128 BAGS <b>✦</b> $199 SHIPPED <b>✦</b> 🎄 CHRISTMAS SETS ONLY $179 <b>✦</b> UPLOAD YOUR LOGO + QR <b>✦</b> DELIVERED IN 3-5 BUSINESS DAYS <b>✦</b> CHRISTMAS PREMADES PINNED AT THE TOP <b>✦</b> NEW SETS EVERY WEEK <b>✦</b></span></div>
+      <div className="ticker"><span>128 BAGS <b>✦</b> $199 SHIPPED <b>✦</b> 🎄 CHRISTMAS SETS ARE HERE <b>✦</b> UPLOAD YOUR LOGO + QR <b>✦</b> DELIVERED IN 3-5 BUSINESS DAYS <b>✦</b> CHRISTMAS PREMADES PINNED AT THE TOP <b>✦</b> NEW SETS EVERY WEEK <b>✦</b></span></div>
 
       <section className="hero">
         <div className="crumbs"><Link to="/">Home</Link> / Premades</div>
@@ -184,7 +185,7 @@ export function Premades() {
             <Snow />
             <div className="hd">
               <div><h2>CHRISTMAS <span>PREMADES</span></h2>
-                <p>{xmasItems.length ? `${xmasItems.length} holiday designs · 128 bags ${money(priceOf(xmasSets[0]))} shipped. Lock yours in before the rush.` : "Holiday sets dropping soon."}</p></div>
+                <p>{xmasItems.length ? `${xmasItems.length} holiday designs · 128 bags ${xmasPrices.size > 1 ? "from " : ""}${money(Math.min(...xmasPrices))} shipped. Lock yours in before the rush.` : "Holiday sets dropping soon."}</p></div>
               {xmasItems.length > 0 && cat !== "christmas" && <button className="all" onClick={() => pickCat("christmas")}>See all →</button>}
             </div>
             <div className="rail">
