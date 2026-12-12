@@ -143,7 +143,7 @@ export function Premades() {
   return (
     <div className="vault-page">
       <div className="hazard" />
-      <div className="ticker"><span>128 BAGS <b>✦</b> $199 SHIPPED <b>✦</b> 🎄 CHRISTMAS SETS ONLY $179 <b>✦</b> UPLOAD YOUR LOGO + QR <b>✦</b> DELIVERED IN 3-5 BUSINESS DAYS <b>✦</b> CHRISTMAS PREMADES PINNED AT THE TOP <b>✦</b> NEW SETS EVERY WEEK <b>✦</b></span></div>
+      <div className="ticker"><span>128 BAGS <b>✦</b> $199 SHIPPED <b>✦</b> 🎄 CHRISTMAS SETS ARE HERE <b>✦</b> UPLOAD YOUR LOGO + QR <b>✦</b> DELIVERED IN 3-5 BUSINESS DAYS <b>✦</b> CHRISTMAS PREMADES PINNED AT THE TOP <b>✦</b> NEW SETS EVERY WEEK <b>✦</b></span></div>
 
       <section className="hero">
         <div className="crumbs"><Link to="/">Home</Link> / Premades</div>

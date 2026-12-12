@@ -328,7 +328,7 @@ export const SERVICES: Service[] = [
         "t": "Premade + Print",
         "d": "Pick a premade design, add your logo + QR, and we print it.",
         "ph": "Premade bags · 1600×1000",
-        "pill": "From $179",
+        "pill": "$199 shipped",
         "svc": "premades"
       }
     ],
@@ -349,7 +349,7 @@ export const SERVICES: Service[] = [
       ],
       [
         "Price",
-        "$199 shipped (Christmas premades $179)"
+        "$199 shipped"
       ],
       [
         "Delivery",
@@ -435,7 +435,7 @@ export const SERVICES: Service[] = [
       {
         "tag": "Holiday",
         "t": "Christmas Premades",
-        "amt": "$179",
+        "amt": "$199",
         "list": [
           "Pick a holiday premade",
           "Add your logo + QR",
