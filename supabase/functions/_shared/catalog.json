@@ -19,6 +19,57 @@
         "Holiday Mint Candies"
       ]
     },
+    "christmas-premades-2": {
+      "name": "Christmas Premades 2",
+      "prefix": "XM2",
+      "price": 179,
+      "flavors": [
+        "Frosty Penguins",
+        "Twizzlers Canes",
+        "Cotton Candy Canes",
+        "Cakesters Sugar Cookie",
+        "Laffy Taffy Canes",
+        "Hot Cocoa",
+        "Bubble Tape",
+        "Snowballs",
+        "Snickerdoodle Milk",
+        "Snickers Pie"
+      ]
+    },
+    "christmas-premades-3": {
+      "name": "Christmas Premades 3",
+      "prefix": "XM3",
+      "price": 179,
+      "flavors": [
+        "Oreo Nutcracker",
+        "Ice Cubes Candy Cane",
+        "Reese's White Elephant",
+        "Kisses Sugar Cookie",
+        "Peanut Butter Nutcrackers",
+        "Build-A-Santa",
+        "KitKat Duos Mint + Dark",
+        "Sour Patch Coal",
+        "Life Savers Storybook",
+        "Ring Pop Sours"
+      ]
+    },
+    "christmas-premades-4": {
+      "name": "Christmas Premades 4",
+      "prefix": "XM4",
+      "price": 179,
+      "flavors": [
+        "Twisted Holiday Punch Ropes",
+        "Ring Pop Sours Snowboard",
+        "Reindeer Sugar Cookie",
+        "Peppermint Bark",
+        "Snowman Sugar Cookie",
+        "Sour Patch Kids Holiday",
+        "Christmas Tree Sugar Cookie",
+        "Cherry Yum Diddly Dip",
+        "Cinnamon Chex",
+        "Razz Apple Magic Dip"
+      ]
+    },
     "donut-shop": {
       "name": "Donut Shop",
       "prefix": "DNT",

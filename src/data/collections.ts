@@ -42,6 +42,45 @@ export const COLLECTIONS: Collection[] = [
     { img: "xmas-10.jpg", name: "Holiday Mint Candies" },
   ]},
 
+  { id: "christmas-premades-2", name: "Christmas Premades 2", cat: "christmas", prefix: "XM2", price: 179, isNew: true, items: [
+    { img: "xmas2-01.jpg", name: "Frosty Penguins" },
+    { img: "xmas2-02.jpg", name: "Twizzlers Canes" },
+    { img: "xmas2-03.jpg", name: "Cotton Candy Canes" },
+    { img: "xmas2-04.jpg", name: "Cakesters Sugar Cookie" },
+    { img: "xmas2-05.jpg", name: "Laffy Taffy Canes" },
+    { img: "xmas2-06.jpg", name: "Hot Cocoa" },
+    { img: "xmas2-07.jpg", name: "Bubble Tape" },
+    { img: "xmas2-08.jpg", name: "Snowballs" },
+    { img: "xmas2-09.jpg", name: "Snickerdoodle Milk" },
+    { img: "xmas2-10.jpg", name: "Snickers Pie" },
+  ]},
+
+  { id: "christmas-premades-3", name: "Christmas Premades 3", cat: "christmas", prefix: "XM3", price: 179, isNew: true, items: [
+    { img: "xmas3-01.jpg", name: "Oreo Nutcracker" },
+    { img: "xmas3-02.jpg", name: "Ice Cubes Candy Cane" },
+    { img: "xmas3-03.jpg", name: "Reese's White Elephant" },
+    { img: "xmas3-04.jpg", name: "Kisses Sugar Cookie" },
+    { img: "xmas3-05.jpg", name: "Peanut Butter Nutcrackers" },
+    { img: "xmas3-06.jpg", name: "Build-A-Santa" },
+    { img: "xmas3-07.jpg", name: "KitKat Duos Mint + Dark" },
+    { img: "xmas3-08.jpg", name: "Sour Patch Coal" },
+    { img: "xmas3-09.jpg", name: "Life Savers Storybook" },
+    { img: "xmas3-10.jpg", name: "Ring Pop Sours" },
+  ]},
+
+  { id: "christmas-premades-4", name: "Christmas Premades 4", cat: "christmas", prefix: "XM4", price: 179, isNew: true, items: [
+    { img: "xmas4-01.jpg", name: "Twisted Holiday Punch Ropes" },
+    { img: "xmas4-02.jpg", name: "Ring Pop Sours Snowboard" },
+    { img: "xmas4-03.jpg", name: "Reindeer Sugar Cookie" },
+    { img: "xmas4-04.jpg", name: "Peppermint Bark" },
+    { img: "xmas4-05.jpg", name: "Snowman Sugar Cookie" },
+    { img: "xmas4-06.jpg", name: "Sour Patch Kids Holiday" },
+    { img: "xmas4-07.jpg", name: "Christmas Tree Sugar Cookie" },
+    { img: "xmas4-08.jpg", name: "Cherry Yum Diddly Dip" },
+    { img: "xmas4-09.jpg", name: "Cinnamon Chex" },
+    { img: "xmas4-10.jpg", name: "Razz Apple Magic Dip" },
+  ]},
+
   { id: "donut-shop", name: "Donut Shop", cat: "donuts", prefix: "DNT", items: [
     { img: "donut-01.jpg", name: "Blue Raspberry Kreme" },
     { img: "donut-02.jpg", name: "Mango Tango Kreme" },

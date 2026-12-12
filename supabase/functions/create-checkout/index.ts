@@ -12,7 +12,7 @@ import { cors, json } from "../_shared/http.ts";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { httpClient: Stripe.createFetchHttpClient() });
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-const SITE_URL = (Deno.env.get("SITE_URL") || "https://tishara.github.io/Mylar-Monkey").replace(/\/$/, "");
+const SITE_URL = (Deno.env.get("SITE_URL") || "https://mylarmonkey.com").replace(/\/$/, "");
 
 const MAX_PACKS = 20;
 const MAX_BYTES = 15 * 1024 * 1024;

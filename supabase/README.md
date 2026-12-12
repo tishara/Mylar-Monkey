@@ -19,7 +19,7 @@ Pick flavor → upload logo + QR → details → **PAY $…** → Stripe Checkou
 ## Setup (test mode first)
 1. Apply the migration (Supabase SQL editor, or `supabase db push`).
 2. Deploy the functions: `supabase functions deploy create-checkout` and `supabase functions deploy stripe-webhook` (config.toml turns off JWT checks for both).
-3. Supabase → Edge Functions → Secrets: add `STRIPE_SECRET_KEY` (`sk_test_…`). Optional `SITE_URL` (defaults to `https://tishara.github.io/Mylar-Monkey`).
+3. Supabase → Edge Functions → Secrets: add `STRIPE_SECRET_KEY` (`sk_test_…`). Optional `SITE_URL` (defaults to `https://mylarmonkey.com`).
 4. Stripe (test mode) → Developers → Webhooks → add endpoint `https://<project-ref>.supabase.co/functions/v1/stripe-webhook`, events `checkout.session.completed` and `checkout.session.expired`. Copy its signing secret into the Supabase secret `STRIPE_WEBHOOK_SECRET`.
 5. In `src/data/site.ts` set `ORDER_API` to `https://<project-ref>.supabase.co/functions/v1/create-checkout`, build, push.
 6. Test with card `4242 4242 4242 4242`, any future date, any CVC.
