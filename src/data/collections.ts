@@ -29,6 +29,20 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const COLLECTIONS: Collection[] = [
+  { id: "grinch-christmas", name: "Grinch Christmas Premades", cat: "christmas", prefix: "GRN", isNew: true, items: [
+    { img: "grinch-01.jpg", name: "Merry Grinchmas" },
+    { img: "grinch-02.jpg", name: "Merry Whatever" },
+    { img: "grinch-03.jpg", name: "The Grinch" },
+    { img: "grinch-04.jpg", name: "Merry Christmas" },
+    { img: "grinch-05.jpg", name: "Merry GrinchMAS Stage" },
+    { img: "grinch-06.jpg", name: "How the Grinch Stole Kisses" },
+    { img: "grinch-07.jpg", name: "Frosted Gelato" },
+    { img: "grinch-08.jpg", name: "Grinch Kreme Doughnuts" },
+    { img: "grinch-09.jpg", name: "Grinchmed Twinkies" },
+    { img: "grinch-10.jpg", name: "Grinch Cola" },
+    { img: "grinch-11.jpg", name: "Grinchmas Cookies" },
+  ]},
+
   { id: "christmas-premades", name: "Christmas Premades", cat: "christmas", prefix: "XMS", price: 179, isNew: true, items: [
     { img: "xmas-01.jpg", name: "Christmas Crunch" },
     { img: "xmas-02.jpg", name: "Gingerbread Cookies" },
